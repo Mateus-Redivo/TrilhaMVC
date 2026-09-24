@@ -1,0 +1,114 @@
+### Lista os 2 eventos do data.sql (200)
+GET http://localhost:8080/eventos
+
+### Id que não existe: 404 "evento 99 nao encontrado"
+GET http://localhost:8080/eventos/99
+
+### Cadastra um evento válido: 201 com o id 3
+POST http://localhost:8080/eventos
+Content-Type: application/json
+
+{
+  "nome": "Feira de Ciencias",
+  "local": "Quadra",
+  "dataInicio": "01/12/2026",
+  "dataFim": "03/12/2026",
+  "vagas": 300
+}
+
+### Nome vazio falha em DUAS regras: 400 com as duas mensagens em "nome", em ordem alfabética
+POST http://localhost:8080/eventos
+Content-Type: application/json
+
+{
+  "nome": "",
+  "local": "Quadra",
+  "dataInicio": "01/12/2026",
+  "dataFim": "03/12/2026",
+  "vagas": 300
+}
+
+### Várias falhas de uma vez: 400 com todos os campos em ordem alfabética
+POST http://localhost:8080/eventos
+Content-Type: application/json
+
+{
+  "nome": "Ab",
+  "local": " ",
+  "dataInicio": "01/12/2026",
+  "vagas": 0
+}
+
+### Fim antes do início: 400 com o campo "periodoValido" (o @AssertTrue)
+POST http://localhost:8080/eventos
+Content-Type: application/json
+
+{
+  "nome": "Evento ao Contrario",
+  "local": "Quadra",
+  "dataInicio": "10/12/2026",
+  "dataFim": "08/12/2026",
+  "vagas": 50
+}
+
+### Data no formato errado: 400 com "dataInicio": ["data invalida, use o formato dd/MM/yyyy"]
+POST http://localhost:8080/eventos
+Content-Type: application/json
+
+{
+  "nome": "Evento Americano",
+  "local": "Quadra",
+  "dataInicio": "2026-12-10",
+  "dataFim": "12/12/2026",
+  "vagas": 50
+}
+
+### Vagas em texto: 400 com "vagas": ["valor em formato invalido"]
+POST http://localhost:8080/eventos
+Content-Type: application/json
+
+{
+  "nome": "Evento Lotado",
+  "local": "Quadra",
+  "dataInicio": "10/12/2026",
+  "dataFim": "12/12/2026",
+  "vagas": "muitas"
+}
+
+### JSON malformado: 400 "corpo da requisicao invalido", sem campos
+POST http://localhost:8080/eventos
+Content-Type: application/json
+
+{
+  "nome": "Evento Quebrado",
+  "vagas": 10
+
+### PUT com data no formato errado num id que existe: 400 com o campo
+PUT http://localhost:8080/eventos/1
+Content-Type: application/json
+
+{
+  "nome": "Semana de Tecnologia",
+  "local": "Auditorio",
+  "dataInicio": "16/11/2026",
+  "dataFim": "20-11-2026",
+  "vagas": 120
+}
+
+### PUT válido num id que não existe: 404
+PUT http://localhost:8080/eventos/99
+Content-Type: application/json
+
+{
+  "nome": "Evento Fantasma",
+  "local": "Quadra",
+  "dataInicio": "10/12/2026",
+  "dataFim": "12/12/2026",
+  "vagas": 10
+}
+
+### Id que não é número: 400 "valor invalido para o parametro id"
+GET http://localhost:8080/eventos/abc
+
+### Rota que não existe: 404 "rota nao encontrada"
+GET http://localhost:8080/palestras

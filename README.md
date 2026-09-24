@@ -86,7 +86,9 @@ Essa separação em pacotes é a própria arquitetura MVC escrita em pastas. Ela
 
 - [GUIA-DO-ALUNO.md](GUIA-DO-ALUNO.md): como instalar tudo e como rodar e testar os projetos.
 - [GLOSSARIO.md](GLOSSARIO.md): os termos de arquitetura, HTTP e Spring explicados em linguagem simples.
-- [material-apoio/resumo-sintaxe.md](material-apoio/resumo-sintaxe.md): cola rápida das anotações e da sintaxe usadas nos módulos.
+- [material-apoio/resumo-sintaxe.md](material-apoio/resumo-sintaxe.md): cola rápida com o mapa do MVC, os verbos HTTP, os códigos de status e a sintaxe de cada módulo.
+- [material-apoio/pecas-do-spring-boot.md](material-apoio/pecas-do-spring-boot.md): o que vem em cada dependência do `pom.xml`, quem cria os objetos da aplicação e como ler o log de inicialização.
+- [material-apoio/persistencia-jpa-hibernate.md](material-apoio/persistencia-jpa-hibernate.md): JPA, Hibernate, Spring Data e H2, como a tabela nasce, `@Table` e `@Column`, e o caminho até um banco de produção.
 - [material-apoio/rubrica-avaliacao.md](material-apoio/rubrica-avaliacao.md): como os exercícios são avaliados.
 - [gabaritos/](gabaritos/): resoluções comentadas dos exercícios (use com responsabilidade).
 

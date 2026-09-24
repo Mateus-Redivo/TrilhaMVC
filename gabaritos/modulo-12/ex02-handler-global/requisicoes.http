@@ -1,0 +1,146 @@
+### Lista os 8 filmes em ordem de título (200)
+GET http://localhost:8080/filmes
+
+### Busca por id (200)
+GET http://localhost:8080/filmes/1
+
+### Id que não existe: 404 "filme 99 nao encontrado"
+GET http://localhost:8080/filmes/99
+
+### Id que não é número: 400 "valor invalido para o parametro id"
+GET http://localhost:8080/filmes/abc
+
+### Duração formatada de um id que não existe: 404, no mesmo formato
+GET http://localhost:8080/filmes/99/duracao-formatada
+
+### Lançados entre 1990 e 1999 (200)
+GET http://localhost:8080/filmes/lancados-entre?inicio=1990&fim=1999
+
+### Início depois do fim: 400 com "campos": {"inicio": ...}
+GET http://localhost:8080/filmes/lancados-entre?inicio=2000&fim=1990
+
+### Faltou o fim: 400 "parametro obrigatorio ausente: fim"
+GET http://localhost:8080/filmes/lancados-entre?inicio=1990
+
+### Rota que não existe: 404 "rota nao encontrada"
+GET http://localhost:8080/series
+
+### Cadastra um filme válido: 201 com o id 9
+POST http://localhost:8080/filmes
+Content-Type: application/json
+
+{
+  "titulo": "O Auto da Compadecida",
+  "diretor": "Guel Arraes",
+  "anoLancamento": 2000,
+  "duracaoMinutos": 104,
+  "genero": "Comedia"
+}
+
+### Mesmo título e mesmo ano de um filme existente: 409
+POST http://localhost:8080/filmes
+Content-Type: application/json
+
+{
+  "titulo": "cidade de deus",
+  "diretor": "Outro Diretor",
+  "anoLancamento": 2002,
+  "duracaoMinutos": 100,
+  "genero": "Drama"
+}
+
+### Mesmo título em outro ano (uma refilmagem): 201 com o id 10
+POST http://localhost:8080/filmes
+Content-Type: application/json
+
+{
+  "titulo": "Cidade de Deus",
+  "diretor": "Outro Diretor",
+  "anoLancamento": 2030,
+  "duracaoMinutos": 100,
+  "genero": "Drama"
+}
+
+### Três campos inválidos: 400 com os três em "campos", em ordem alfabética
+POST http://localhost:8080/filmes
+Content-Type: application/json
+
+{
+  "titulo": "",
+  "diretor": "Alguem",
+  "anoLancamento": 1500,
+  "duracaoMinutos": 0,
+  "genero": "Drama"
+}
+
+### Ano com tipo errado: 400 "corpo da requisicao invalido"
+POST http://localhost:8080/filmes
+Content-Type: application/json
+
+{
+  "titulo": "Filme",
+  "diretor": "Alguem",
+  "anoLancamento": "dois mil",
+  "duracaoMinutos": 90,
+  "genero": "Drama"
+}
+
+### Sem Content-Type: 415
+POST http://localhost:8080/filmes
+
+{
+  "titulo": "Filme"
+}
+
+### PUT inválido num id que existe: 400 com "campos"
+PUT http://localhost:8080/filmes/9
+Content-Type: application/json
+
+{
+  "titulo": "O Auto da Compadecida"
+}
+
+### PUT válido num id que não existe: 404
+PUT http://localhost:8080/filmes/99
+Content-Type: application/json
+
+{
+  "titulo": "Fantasma",
+  "diretor": "Ninguem",
+  "anoLancamento": 2000,
+  "duracaoMinutos": 90,
+  "genero": "Drama"
+}
+
+### PATCH só com o gênero: 200
+PATCH http://localhost:8080/filmes/9
+Content-Type: application/json
+
+{
+  "genero": "Comedia Dramatica"
+}
+
+### PATCH com duração zero: 400 no mesmo formato do @Valid
+PATCH http://localhost:8080/filmes/9
+Content-Type: application/json
+
+{
+  "duracaoMinutos": 0
+}
+
+### PATCH num id que não existe: 404
+PATCH http://localhost:8080/filmes/99
+Content-Type: application/json
+
+{
+  "genero": "Drama"
+}
+
+### DELETE sem id: 405
+DELETE http://localhost:8080/filmes
+
+### Remove o filme 10: 204
+DELETE http://localhost:8080/filmes/10
+
+### Remove de novo: 404 "filme 10 nao encontrado"
+DELETE http://localhost:8080/filmes/10
