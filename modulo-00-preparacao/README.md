@@ -11,7 +11,7 @@ Ao final deste módulo você será capaz de:
 
 ## Pré-requisitos
 
-Java orientado a objetos: classes, métodos, construtores e pacotes. Nada de Spring ainda.
+Java orientado a objetos: classes, métodos, construtores e pacotes. Nada de Spring ainda. Se palavras como API, HTTP, JSON ou status ainda soam estranhas, leia antes a [Introdução — A trilha em linguagem simples](../modulo-00-introducao/): ela explica cada uma com analogias do dia a dia.
 
 ## Preparando a máquina
 
@@ -106,4 +106,4 @@ Experimente: com a API rodando, abra um **segundo** terminal e rode `mvn spring-
 
 ---
 
-Próximo: [Módulo 01 — Por que arquitetura importa](../modulo-01-por-que-arquitetura/)
+Anterior: [Introdução](../modulo-00-introducao/) | Próximo: [Módulo 01 — Por que arquitetura importa](../modulo-01-por-que-arquitetura/)

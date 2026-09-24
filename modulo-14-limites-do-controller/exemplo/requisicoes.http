@@ -1,0 +1,210 @@
+### Lista os 8 produtos do data.sql, em ordem de nome (200)
+GET http://localhost:8080/produtos
+
+### Busca o Teclado (preço 150, custo 90): 200
+GET http://localhost:8080/produtos/1
+
+### Produto que não existe: 404
+GET http://localhost:8080/produtos/99
+
+### ---------- Cadastro (POST) ----------
+
+### POST com preço igual ao custo: 201, id 9
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Pendrive",
+  "preco": 40.0,
+  "custo": 40.0,
+  "categoria": { "id": 3 }
+}
+
+### POST com preço menor que o custo: 409
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Carregador",
+  "preco": 20.0,
+  "custo": 35.0,
+  "categoria": { "id": 3 }
+}
+
+### POST com o nome de um produto que já existe, em minúsculas: 409
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "teclado",
+  "preco": 99.0,
+  "categoria": { "id": 1 }
+}
+
+### POST com categoria que não existe: 404
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Cadeira Gamer",
+  "preco": 900.0,
+  "categoria": { "id": 99 }
+}
+
+### ---------- Substituição (PUT) ----------
+
+### PUT no produto 9 com preço igual ao custo, os mesmos valores do cadastro: 409
+PUT http://localhost:8080/produtos/9
+Content-Type: application/json
+
+{
+  "nome": "Pendrive",
+  "preco": 40.0,
+  "custo": 40.0,
+  "categoria": { "id": 3 }
+}
+
+### PUT no produto 9 com preço acima do custo: 200
+PUT http://localhost:8080/produtos/9
+Content-Type: application/json
+
+{
+  "nome": "Pendrive",
+  "preco": 45.0,
+  "custo": 40.0,
+  "categoria": { "id": 3 }
+}
+
+### PUT renomeando o produto 9 para "Mouse": 409
+PUT http://localhost:8080/produtos/9
+Content-Type: application/json
+
+{
+  "nome": "Mouse",
+  "preco": 45.0,
+  "custo": 40.0,
+  "categoria": { "id": 3 }
+}
+
+### PUT renomeando o produto 9 para "mouse": 200
+PUT http://localhost:8080/produtos/9
+Content-Type: application/json
+
+{
+  "nome": "mouse",
+  "preco": 45.0,
+  "custo": 40.0,
+  "categoria": { "id": 3 }
+}
+
+### PUT devolvendo o nome "Pendrive" ao produto 9: 200
+PUT http://localhost:8080/produtos/9
+Content-Type: application/json
+
+{
+  "nome": "Pendrive",
+  "preco": 45.0,
+  "custo": 40.0,
+  "categoria": { "id": 3 }
+}
+
+### ---------- Alteração parcial (PATCH) ----------
+
+### PATCH no Mouse (custo 45) com preço 30 e custo 45: 409
+PATCH http://localhost:8080/produtos/2
+Content-Type: application/json
+
+{
+  "preco": 30.0,
+  "custo": 45.0
+}
+
+### PATCH no Teclado (custo 90) só com o preço 50: 200
+PATCH http://localhost:8080/produtos/1
+Content-Type: application/json
+
+{
+  "preco": 50.0
+}
+
+### PATCH com preço negativo: 400
+PATCH http://localhost:8080/produtos/1
+Content-Type: application/json
+
+{
+  "preco": -1
+}
+
+### ---------- Reajuste ----------
+
+### Reajuste de 10% no Monitor (900): 200, preço 990.0
+POST http://localhost:8080/produtos/3/reajuste
+Content-Type: application/json
+
+{
+  "percentual": 10
+}
+
+### Desconto de 40% no Monitor (990, custo 650) deixaria o preço em 594: 409
+POST http://localhost:8080/produtos/3/reajuste
+Content-Type: application/json
+
+{
+  "percentual": -40
+}
+
+### Reajuste sem o percentual: 400
+POST http://localhost:8080/produtos/3/reajuste
+Content-Type: application/json
+
+{
+}
+
+### Reajuste de 150%: 400
+POST http://localhost:8080/produtos/3/reajuste
+Content-Type: application/json
+
+{
+  "percentual": 150
+}
+
+### Reajuste de um produto que não existe: 404
+POST http://localhost:8080/produtos/99/reajuste
+Content-Type: application/json
+
+{
+  "percentual": 10
+}
+
+### ---------- Parcelamento ----------
+
+### Webcam (190) em 3 parcelas, sem juros: 200, 63.33 cada
+GET http://localhost:8080/produtos/7/parcelamento?parcelas=3
+
+### Webcam em 6 parcelas, com juros de 2% ao mês: 200, total 213.97
+GET http://localhost:8080/produtos/7/parcelamento?parcelas=6
+
+### Parcelas fora do intervalo: 400
+GET http://localhost:8080/produtos/7/parcelamento?parcelas=13
+
+### Sem o número de parcelas: 400
+GET http://localhost:8080/produtos/7/parcelamento
+
+### Parcelamento de um produto que não existe: 404
+GET http://localhost:8080/produtos/99/parcelamento?parcelas=2
+
+### ---------- Categorias (iguais às do módulo 13) ----------
+
+### Os produtos da categoria 3: Cabo HDMI e Pendrive (200)
+GET http://localhost:8080/categorias/3/produtos
+
+### Apagar uma categoria com produtos: 409
+DELETE http://localhost:8080/categorias/1
+
+### ---------- Remoção ----------
+
+### Remove o produto 9: 204
+DELETE http://localhost:8080/produtos/9
+
+### Remove de novo: 404
+DELETE http://localhost:8080/produtos/9

@@ -60,6 +60,8 @@ Abra os três arquivos de [versao-mvc/](exemplo/versao-mvc/src/main/java/com/tri
 
 Refaça os testes mentais. Trocar a lista por um banco? Só o `ProdutoRepository` muda, e o Controller nem fica sabendo. Erro de digitação em `getPreço()`? O compilador recusa na hora.
 
+Experimente: prove o teste mental 2 de verdade. Na versão tudo junto, no método que calcula o Pix, troque `p.get("preco")` por `p.get("prco")`, suba a API e cadastre um produto. O projeto compilou? Que status a requisição devolveu, e o que o terminal mostra? Depois faça o mesmo erro na versão MVC: no `Produto`, troque `preco * 0.9` por `prco * 0.9` e tente subir. Em qual das duas versões você descobriu o erro antes de algum cliente descobrir?
+
 ```mermaid
 flowchart LR
     subgraph "Tudo junto"

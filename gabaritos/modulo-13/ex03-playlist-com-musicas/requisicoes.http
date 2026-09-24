@@ -1,0 +1,82 @@
+### Lista as 3 playlists, cada uma com as suas músicas (200)
+GET http://localhost:8080/playlists
+
+### Playlist 1 com as duas músicas, sem ciclo (200)
+GET http://localhost:8080/playlists/1
+
+### Playlist que não existe: 404
+GET http://localhost:8080/playlists/99
+
+### Cadastra uma playlist: 201 com o id 4
+POST http://localhost:8080/playlists
+Content-Type: application/json
+
+{
+  "nome": "Viagem"
+}
+
+### Playlist sem nome: 400
+POST http://localhost:8080/playlists
+Content-Type: application/json
+
+{
+  "nome": ""
+}
+
+### Músicas da playlist 1 (200)
+GET http://localhost:8080/playlists/1/musicas
+
+### Músicas da playlist 3, que está vazia: 200 com []
+GET http://localhost:8080/playlists/3/musicas
+
+### Músicas de uma playlist que não existe: 404, e não 200 []
+GET http://localhost:8080/playlists/99/musicas
+
+### Adiciona uma música na playlist 3: 201 com Location /playlists/3/musicas/4
+POST http://localhost:8080/playlists/3/musicas
+Content-Type: application/json
+
+{
+  "titulo": "Silencio",
+  "artista": "Ninguem",
+  "duracaoSegundos": 60
+}
+
+### Música sem título e com duração zero: 400 com os dois campos
+POST http://localhost:8080/playlists/3/musicas
+Content-Type: application/json
+
+{
+  "titulo": "",
+  "duracaoSegundos": 0
+}
+
+### Música numa playlist que não existe: 404
+POST http://localhost:8080/playlists/99/musicas
+Content-Type: application/json
+
+{
+  "titulo": "Perdida",
+  "duracaoSegundos": 100
+}
+
+### Música 1 pela playlist certa: 200
+GET http://localhost:8080/playlists/1/musicas/1
+
+### Música 1 pela playlist errada: 404 (ela existe, mas é da playlist 1)
+GET http://localhost:8080/playlists/2/musicas/1
+
+### Remove a música 1 pela playlist errada: 404, e nada é apagado
+DELETE http://localhost:8080/playlists/2/musicas/1
+
+### Apagar a playlist 1, que tem músicas: 409
+DELETE http://localhost:8080/playlists/1
+
+### Remove a música 4 da playlist 3: 204
+DELETE http://localhost:8080/playlists/3/musicas/4
+
+### Agora a playlist 3 está vazia e pode ser apagada: 204
+DELETE http://localhost:8080/playlists/3
+
+### Apagar de novo: 404
+DELETE http://localhost:8080/playlists/3

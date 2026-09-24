@@ -119,5 +119,5 @@ O passo D é sério: tire uma anotação, troque um verbo HTTP, mande um JSON fa
 
 - Releia a seção "Erros comuns" do módulo: provavelmente seu problema está lá.
 - Leia o terminal onde a API está rodando: o erro de verdade quase sempre está lá, não na resposta.
-- Consulte o [GLOSSARIO.md](GLOSSARIO.md) quando um termo não fizer sentido.
+- Consulte o [GLOSSARIO.md](GLOSSARIO.md) quando um termo não fizer sentido. Se forem muitos termos de uma vez, releia a [introdução](modulo-00-introducao/), que explica as ideias principais com analogias.
 - Traga a dúvida para a aula: erro de configuração é assunto de aula, não motivo de vergonha.

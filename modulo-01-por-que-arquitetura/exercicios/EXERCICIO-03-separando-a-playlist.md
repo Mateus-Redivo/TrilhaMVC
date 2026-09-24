@@ -114,13 +114,15 @@ Content-Type: application/json
 { "titulo": "Aquarela", "duracaoSegundos": 250 }
 ```
 
-Resposta esperada:
+Resposta esperada, depois da refatoração:
 
 ```text
 200 OK
 
-{ "id": 1, "titulo": "Aquarela", "artista": "Desconhecido", "duracaoSegundos": 250 }
+{"artista":"Desconhecido","duracaoSegundos":250,"id":1,"titulo":"Aquarela"}
 ```
+
+Repare que a ordem dos campos mudou em relação à versão com `Map`, que devolvia `id`, `titulo`, `artista` e `duracaoSegundos`, na ordem em que foram colocados no mapa. Com a classe `Musica`, o Spring Boot 4 escreve os campos em ordem alfabética (o módulo 07 explica por quê). A ordem não muda o significado de um JSON: "respostas iguais" quer dizer os mesmos campos, com os mesmos valores.
 
 Depois de cadastrar uma segunda música de 130 segundos, `GET /musicas/duracao-total` deve responder `6 min 20 s`.
 

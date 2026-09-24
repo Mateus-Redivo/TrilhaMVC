@@ -6,7 +6,7 @@ Esta é a primeira de uma série de trilhas de arquitetura. Aqui o foco é um s�
 
 ## Como estudar com este repositório
 
-1. **Siga a ordem dos módulos.** Cada um assume que você concluiu o anterior.
+1. **Comece pela [introdução](modulo-00-introducao/) e siga a ordem das pastas.** A introdução explica, com analogias do dia a dia, os termos que aparecem em toda a trilha. Cada módulo assume que você concluiu o anterior.
 2. Em cada módulo, **leia o README primeiro** (a teoria), depois **rode o projeto de `exemplo/`**, **faça as requisições** do arquivo `requisicoes.http` e só então **faça os exercícios** de `exercicios/`.
 3. Use o **checklist de auto-avaliação** no fim de cada módulo. Se algum item falhar, revise antes de seguir.
 4. Só consulte a pasta [gabaritos/](gabaritos/) **depois de tentar de verdade**. Errar tentando ensina mais do que ler a resposta.
@@ -16,7 +16,8 @@ Esta é a primeira de uma série de trilhas de arquitetura. Aqui o foco é um s�
 
 ```mermaid
 flowchart TD
-    M0["00 - Preparação do ambiente"] --> M1["01 - Por que arquitetura importa"]
+    I["Introdução - A trilha em linguagem simples"] --> M0["00 - Preparação do ambiente"]
+    M0 --> M1["01 - Por que arquitetura importa"]
     M1 --> M2["02 - Separação de responsabilidades"]
     M2 --> M3["03 - Model: a entidade"]
     M3 --> M4["04 - Model: Repository e Spring Data"]
@@ -36,6 +37,7 @@ flowchart TD
 
 | Módulo | Tema | O que você vai aprender |
 | --- | --- | --- |
+| [Introdução](modulo-00-introducao/) | A trilha em linguagem simples | API, HTTP, JSON, status e MVC explicados com analogias, antes de qualquer código |
 | [00](modulo-00-preparacao/) | Preparação do ambiente | Instalar JDK e Maven, gerar um projeto no Spring Initializr, fazer a primeira requisição |
 | [01](modulo-01-por-que-arquitetura/) | Por que arquitetura importa | O problema que o MVC resolve, comparando a mesma API em duas versões |
 | [02](modulo-02-separacao-de-responsabilidades/) | Separação de responsabilidades | Model, View e Controller numa API; a convenção de pacotes |

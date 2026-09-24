@@ -1,0 +1,82 @@
+### Este arquivo cobre só a funcionalidade nova. O roteiro completo do sistema
+### continua no requisicoes.http do exemplo do módulo 15.
+
+### Comentários do chamado 2, do mais antigo para o mais novo (200)
+GET http://localhost:8080/chamados/2/comentarios
+
+### Chamado 3 ainda não tem comentários: 200 com []
+GET http://localhost:8080/chamados/3/comentarios
+
+### Chamado que não existe: 404, e não 200 []
+GET http://localhost:8080/chamados/99/comentarios
+
+### Comentário 1 pelo chamado certo: 200
+GET http://localhost:8080/chamados/2/comentarios/1
+
+### Comentário 1 pelo chamado errado: 404 (ele é do chamado 2)
+GET http://localhost:8080/chamados/4/comentarios/1
+
+### Comenta o chamado 3: 201 com Location /chamados/3/comentarios/4
+POST http://localhost:8080/chamados/3/comentarios
+Content-Type: application/json
+
+{
+  "texto": "Testei outro cabo HDMI, sem sucesso.",
+  "autor": "Sala dos Professores"
+}
+
+### Um "chamado" no corpo é ignorado: o comentário vai para o chamado da URL, o 5 (201)
+POST http://localhost:8080/chamados/5/comentarios
+Content-Type: application/json
+
+{
+  "texto": "A senha foi resetada, aguardando a professora testar.",
+  "autor": "Ana Souza",
+  "chamado": { "id": 1 }
+}
+
+### Sem texto e sem autor: 400 com os dois campos
+POST http://localhost:8080/chamados/3/comentarios
+Content-Type: application/json
+
+{
+  "texto": "",
+  "autor": " "
+}
+
+### Chamado 1 está RESOLVIDO: 409
+POST http://localhost:8080/chamados/1/comentarios
+Content-Type: application/json
+
+{
+  "texto": "Voltou a falhar.",
+  "autor": "Secretaria"
+}
+
+### Comentar um chamado que não existe: 404
+POST http://localhost:8080/chamados/99/comentarios
+Content-Type: application/json
+
+{
+  "texto": "Alguem?",
+  "autor": "Secretaria"
+}
+
+### O chamado continua saindo sem os comentários no JSON (200)
+GET http://localhost:8080/chamados/3
+
+### Apagar um chamado ABERTO que tem comentários: 409, e não 500
+DELETE http://localhost:8080/chamados/3
+
+### Um chamado novo, sem comentários: 201 com o id 7
+POST http://localhost:8080/chamados
+Content-Type: application/json
+
+{
+  "titulo": "Teclado sem algumas teclas",
+  "prioridade": "BAIXA",
+  "setor": { "id": 1 }
+}
+
+### Esse pode ser apagado: 204
+DELETE http://localhost:8080/chamados/7
