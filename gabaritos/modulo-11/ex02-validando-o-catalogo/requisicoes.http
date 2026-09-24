@@ -1,0 +1,163 @@
+### Lista os 8 filmes em ordem de título (200)
+GET http://localhost:8080/filmes
+
+### Filtros do módulo 10 continuam funcionando: dramas de Walter Salles (200)
+GET http://localhost:8080/filmes?genero=drama&diretor=salles
+
+### Lançados entre 1990 e 1999: Jurassic Park e Central do Brasil (200)
+GET http://localhost:8080/filmes/lancados-entre?inicio=1990&fim=1999
+
+### Busca por id (200)
+GET http://localhost:8080/filmes/1
+
+### Cadastra um filme válido: 201 com o id 9
+POST http://localhost:8080/filmes
+Content-Type: application/json
+
+{
+  "titulo": "O Auto da Compadecida",
+  "diretor": "Guel Arraes",
+  "anoLancamento": 2000,
+  "duracaoMinutos": 104,
+  "genero": "Comedia"
+}
+
+### Título em branco: 400 (@NotBlank)
+POST http://localhost:8080/filmes
+Content-Type: application/json
+
+{
+  "titulo": "  ",
+  "diretor": "Guel Arraes",
+  "anoLancamento": 2000,
+  "duracaoMinutos": 104,
+  "genero": "Comedia"
+}
+
+### Sem diretor: 400 (@NotBlank; antes do módulo 11 isso passava)
+POST http://localhost:8080/filmes
+Content-Type: application/json
+
+{
+  "titulo": "Filme Sem Diretor",
+  "anoLancamento": 2000,
+  "duracaoMinutos": 90,
+  "genero": "Drama"
+}
+
+### Ano antes de 1888: 400 (@Min)
+POST http://localhost:8080/filmes
+Content-Type: application/json
+
+{
+  "titulo": "Filme Medieval",
+  "diretor": "Alguem",
+  "anoLancamento": 1500,
+  "duracaoMinutos": 90,
+  "genero": "Drama"
+}
+
+### Sem ano: 400 (@NotNull; o @Min sozinho deixaria passar)
+POST http://localhost:8080/filmes
+Content-Type: application/json
+
+{
+  "titulo": "Filme Sem Ano",
+  "diretor": "Alguem",
+  "duracaoMinutos": 90,
+  "genero": "Drama"
+}
+
+### Duração zero: 400 (@Positive)
+POST http://localhost:8080/filmes
+Content-Type: application/json
+
+{
+  "titulo": "Curta Demais",
+  "diretor": "Alguem",
+  "anoLancamento": 2020,
+  "duracaoMinutos": 0,
+  "genero": "Drama"
+}
+
+### Gênero com mais de 30 caracteres: 400 (@Size)
+POST http://localhost:8080/filmes
+Content-Type: application/json
+
+{
+  "titulo": "Genero Comprido",
+  "diretor": "Alguem",
+  "anoLancamento": 2020,
+  "duracaoMinutos": 90,
+  "genero": "Comedia romantica musical de ficcao cientifica"
+}
+
+### PUT válido no filme 9: 200
+PUT http://localhost:8080/filmes/9
+Content-Type: application/json
+
+{
+  "titulo": "O Auto da Compadecida",
+  "diretor": "Guel Arraes",
+  "anoLancamento": 2000,
+  "duracaoMinutos": 104,
+  "genero": "Comedia"
+}
+
+### PUT incompleto: 400 (o PUT substitui tudo, então valida tudo)
+PUT http://localhost:8080/filmes/9
+Content-Type: application/json
+
+{
+  "titulo": "O Auto da Compadecida"
+}
+
+### PUT válido num id que não existe: 404
+PUT http://localhost:8080/filmes/99
+Content-Type: application/json
+
+{
+  "titulo": "Fantasma",
+  "diretor": "Ninguem",
+  "anoLancamento": 2000,
+  "duracaoMinutos": 90,
+  "genero": "Terror"
+}
+
+### PATCH só com o gênero: 200 (sem @Valid, os campos ausentes não atrapalham)
+PATCH http://localhost:8080/filmes/9
+Content-Type: application/json
+
+{
+  "genero": "Comedia"
+}
+
+### PATCH com duração zero: 400 com texto (checagem manual)
+PATCH http://localhost:8080/filmes/9
+Content-Type: application/json
+
+{
+  "duracaoMinutos": 0
+}
+
+### PATCH com ano antes de 1888: 400 com texto (checagem manual)
+PATCH http://localhost:8080/filmes/9
+Content-Type: application/json
+
+{
+  "anoLancamento": 1500
+}
+
+### PATCH com título em branco: 400 com texto (checagem manual)
+PATCH http://localhost:8080/filmes/9
+Content-Type: application/json
+
+{
+  "titulo": ""
+}
+
+### Remove o filme 9: 204
+DELETE http://localhost:8080/filmes/9
+
+### Remove de novo: 404
+DELETE http://localhost:8080/filmes/9

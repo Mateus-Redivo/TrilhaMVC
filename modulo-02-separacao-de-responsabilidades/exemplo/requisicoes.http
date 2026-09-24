@@ -1,0 +1,50 @@
+### Relatório com a API recém-iniciada: deve responder "Total de produtos: 0"
+GET http://localhost:8080/relatorios/total-de-produtos
+
+### Lista todos os produtos (começa vazia): 200 []
+GET http://localhost:8080/produtos
+
+### Cadastra um produto válido: 200 com id 1 e precoPix 135.0
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Teclado",
+  "preco": 150.0
+}
+
+### Cadastra outro produto válido: 200 com id 2
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Mouse",
+  "preco": 80.0
+}
+
+### Tenta cadastrar sem nome: deve responder 400
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "",
+  "preco": 50.0
+}
+
+### Tenta cadastrar com preço negativo: deve responder 400
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Monitor",
+  "preco": -10
+}
+
+### Relatório de novo: "Total de produtos: 2" (o outro Controller enxerga os cadastros)
+GET http://localhost:8080/relatorios/total-de-produtos
+
+### Busca pelo id: 200
+GET http://localhost:8080/produtos/1
+
+### Busca um id que não existe: deve responder 404
+GET http://localhost:8080/produtos/99

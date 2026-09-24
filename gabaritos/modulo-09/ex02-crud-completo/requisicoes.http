@@ -1,0 +1,142 @@
+### Lista os 3 filmes do data.sql (200)
+GET http://localhost:8080/filmes
+
+### Busca o filme 1 (200)
+GET http://localhost:8080/filmes/1
+
+### Busca um id que não existe: 404
+GET http://localhost:8080/filmes/99
+
+### Cadastra um filme (201, Location: /filmes/4)
+POST http://localhost:8080/filmes
+Content-Type: application/json
+
+{
+  "titulo": "Ainda Estou Aqui",
+  "diretor": "Walter Salles",
+  "anoLancamento": 2024,
+  "duracaoMinutos": 137,
+  "genero": "Drama"
+}
+
+### POST sem título: 400
+POST http://localhost:8080/filmes
+Content-Type: application/json
+
+{
+  "duracaoMinutos": 100
+}
+
+### Duração formatada do filme 1: 200 com "2h 10min"
+GET http://localhost:8080/filmes/1/duracao-formatada
+
+### PATCH só da duração do filme 3: o resto continua (200)
+PATCH http://localhost:8080/filmes/3
+Content-Type: application/json
+
+{
+  "duracaoMinutos": 170
+}
+
+### PATCH com corpo vazio: nada muda (200)
+PATCH http://localhost:8080/filmes/3
+Content-Type: application/json
+
+{
+}
+
+### PATCH com título só de espaços: 400
+PATCH http://localhost:8080/filmes/3
+Content-Type: application/json
+
+{
+  "titulo": "   "
+}
+
+### PATCH com duração zero: 400
+PATCH http://localhost:8080/filmes/3
+Content-Type: application/json
+
+{
+  "duracaoMinutos": 0
+}
+
+### PATCH num id que não existe: 404
+PATCH http://localhost:8080/filmes/99
+Content-Type: application/json
+
+{
+  "genero": "Drama"
+}
+
+### PUT só com título e duração: diretor, ano e gênero viram null (200)
+PUT http://localhost:8080/filmes/3
+Content-Type: application/json
+
+{
+  "titulo": "Interestelar",
+  "duracaoMinutos": 169
+}
+
+### PUT completo devolvendo os dados do filme 3 (200)
+PUT http://localhost:8080/filmes/3
+Content-Type: application/json
+
+{
+  "titulo": "Interestelar",
+  "diretor": "Christopher Nolan",
+  "anoLancamento": 2014,
+  "duracaoMinutos": 169,
+  "genero": "Aventura"
+}
+
+### PUT com "id": 2 no corpo: quem muda é o 1, o da URL (200, "id": 1)
+PUT http://localhost:8080/filmes/1
+Content-Type: application/json
+
+{
+  "id": 2,
+  "titulo": "Cidade de Deus",
+  "diretor": "Fernando Meirelles",
+  "anoLancamento": 2002,
+  "duracaoMinutos": 130,
+  "genero": "Drama"
+}
+
+### O filme 2 continua Central do Brasil (200)
+GET http://localhost:8080/filmes/2
+
+### PUT sem título: 400
+PUT http://localhost:8080/filmes/1
+Content-Type: application/json
+
+{
+  "duracaoMinutos": 130
+}
+
+### PUT com duração negativa: 400
+PUT http://localhost:8080/filmes/1
+Content-Type: application/json
+
+{
+  "titulo": "Cidade de Deus",
+  "duracaoMinutos": -1
+}
+
+### PUT num id que não existe: 404
+PUT http://localhost:8080/filmes/99
+Content-Type: application/json
+
+{
+  "titulo": "Fantasma",
+  "duracaoMinutos": 90
+}
+
+### DELETE do filme 2: 204
+DELETE http://localhost:8080/filmes/2
+
+### O mesmo DELETE de novo: 404
+DELETE http://localhost:8080/filmes/2
+
+### Lista final: filmes 1, 3 e 4 (200)
+GET http://localhost:8080/filmes

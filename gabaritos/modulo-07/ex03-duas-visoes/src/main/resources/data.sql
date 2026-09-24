@@ -1,0 +1,3 @@
+INSERT INTO curso (nome, carga_horaria, professor, descricao, vagas) VALUES ('Java para iniciantes', 40, 'Marcos Silva', 'Variaveis, condicionais e lacos. Termina com um pequeno projeto de console.', 30);
+INSERT INTO curso (nome, carga_horaria, professor, descricao, vagas) VALUES ('Banco de dados', 60, 'Paula Reis', 'Modelagem, SQL e normalizacao. Todas as aulas usam um banco de uma loja de verdade.', 25);
+INSERT INTO curso (nome, carga_horaria, professor, descricao, vagas) VALUES ('APIs com Spring Boot', 80, 'Rafael Costa', 'Rotas, JSON e persistencia. O aluno publica a propria API no fim do curso.', 20);

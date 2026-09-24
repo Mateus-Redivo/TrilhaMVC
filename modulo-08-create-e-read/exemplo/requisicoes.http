@@ -1,0 +1,89 @@
+### Lista todos os produtos: os 3 do data.sql (200)
+GET http://localhost:8080/produtos
+
+### Busca o produto 1 (200). Repare: "custo" não aparece, "precoPix" sim
+GET http://localhost:8080/produtos/1
+
+### Busca um id que não existe: deve responder 404, sem corpo
+GET http://localhost:8080/produtos/99
+
+### Id que não é número: deve responder 400 (o Spring não converte "abc" em Long)
+GET http://localhost:8080/produtos/abc
+
+### Cadastra um produto válido: deve responder 201 com o cabeçalho Location: /produtos/4
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Webcam",
+  "preco": 190.0,
+  "custo": 110.0
+}
+
+### Segue o Location da resposta anterior: o produto 4 existe de verdade (200)
+GET http://localhost:8080/produtos/4
+
+### Tenta escolher o id no corpo: o "id" é ignorado e o banco gera o 5 (201)
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "id": 1,
+  "nome": "Headset",
+  "preco": 220.0
+}
+
+### O produto 1 continua sendo o Teclado: o POST anterior não o sobrescreveu (200)
+GET http://localhost:8080/produtos/1
+
+### Sem o nome: deve responder 400
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "preco": 50.0
+}
+
+### Nome só com espaços: deve responder 400
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "   ",
+  "preco": 50.0
+}
+
+### Sem o preço: deve responder 400 (null não é zero)
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Cabo HDMI"
+}
+
+### Preço negativo: deve responder 400
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Cabo HDMI",
+  "preco": -10.0
+}
+
+### Lista vazia não é erro (parte 1): remove os 5 produtos, um por um (204 em cada)
+DELETE http://localhost:8080/produtos/1
+
+### Remove o 2 (204)
+DELETE http://localhost:8080/produtos/2
+
+### Remove o 3 (204)
+DELETE http://localhost:8080/produtos/3
+
+### Remove o 4 (204)
+DELETE http://localhost:8080/produtos/4
+
+### Remove o 5 (204)
+DELETE http://localhost:8080/produtos/5
+
+### Lista vazia não é erro (parte 2): deve responder 200 com [], nunca 404
+GET http://localhost:8080/produtos

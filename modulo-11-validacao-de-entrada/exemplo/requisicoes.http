@@ -1,0 +1,155 @@
+### Lista os 8 produtos do data.sql em ordem de nome (200)
+GET http://localhost:8080/produtos
+
+### Filtra por nome: Teclado e Teclado Gamer (200)
+GET http://localhost:8080/produtos?nome=tec
+
+### Faixa de preço de 50 a 200: Teclado, Mouse e Webcam (200)
+GET http://localhost:8080/produtos/faixa-de-preco?minimo=50&maximo=200
+
+### Baratos (até 100): Cabo HDMI, Mousepad e Mouse (200)
+GET http://localhost:8080/produtos/baratos
+
+### Busca pelo id (200)
+GET http://localhost:8080/produtos/1
+
+### Busca um id que não existe: deve responder 404
+GET http://localhost:8080/produtos/99
+
+### Cadastra um produto válido: deve responder 201 com o id 9
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Caixa de Som",
+  "preco": 120.0,
+  "custo": 70.0
+}
+
+### Nome só com espaços: 400 (@NotBlank)
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "   ",
+  "preco": 50.0
+}
+
+### Sem o preço: 400 (@NotNull)
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Pendrive"
+}
+
+### Preço negativo: 400 (@PositiveOrZero)
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Pendrive",
+  "preco": -5
+}
+
+### Custo negativo: 400 (o custo é opcional, mas, se vier, não pode ser negativo)
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Pendrive",
+  "preco": 40.0,
+  "custo": -1
+}
+
+### Nome com mais de 100 caracteres: 400 (@Size)
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Pendrive de 64 GB com capa de metal escovado, chaveiro, tampa magnetica e garantia estendida de dois anos",
+  "preco": 40.0
+}
+
+### Três erros de uma vez: ainda 400, e a resposta não diz quais (confira o terminal)
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "",
+  "preco": -1,
+  "custo": -1
+}
+
+### PUT válido no produto 9: deve responder 200
+PUT http://localhost:8080/produtos/9
+Content-Type: application/json
+
+{
+  "nome": "Caixa de Som Bluetooth",
+  "preco": 180.0,
+  "custo": 100.0
+}
+
+### PUT sem o preço: 400 (o PUT substitui tudo, então valida tudo, como o POST)
+PUT http://localhost:8080/produtos/9
+Content-Type: application/json
+
+{
+  "nome": "Caixa de Som Bluetooth"
+}
+
+### PUT válido num id que não existe: deve responder 404
+PUT http://localhost:8080/produtos/99
+Content-Type: application/json
+
+{
+  "nome": "Fantasma",
+  "preco": 10.0
+}
+
+### PUT inválido num id que não existe: 400, e não 404 (a validação roda antes do método)
+PUT http://localhost:8080/produtos/99
+Content-Type: application/json
+
+{
+  "nome": ""
+}
+
+### PATCH só com o preço: 200 (sem @Valid, o nome ausente não atrapalha)
+PATCH http://localhost:8080/produtos/9
+Content-Type: application/json
+
+{
+  "preco": 159.9
+}
+
+### PATCH com nome em branco: 400 com a mensagem em texto (checagem manual)
+PATCH http://localhost:8080/produtos/9
+Content-Type: application/json
+
+{
+  "nome": "  "
+}
+
+### PATCH com preço negativo: 400 com a mensagem em texto (checagem manual)
+PATCH http://localhost:8080/produtos/9
+Content-Type: application/json
+
+{
+  "preco": -1
+}
+
+### PATCH num id que não existe: deve responder 404
+PATCH http://localhost:8080/produtos/99
+Content-Type: application/json
+
+{
+  "preco": 10.0
+}
+
+### Remove o produto 9: deve responder 204
+DELETE http://localhost:8080/produtos/9
+
+### Remove de novo: agora 404
+DELETE http://localhost:8080/produtos/9

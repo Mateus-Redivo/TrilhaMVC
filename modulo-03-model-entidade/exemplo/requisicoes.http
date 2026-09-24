@@ -1,0 +1,54 @@
+# Depois de rodar tudo, abra http://localhost:8080/h2-console e rode SELECT * FROM PRODUTO;
+# A tabela estará vazia: a API ainda grava na lista do ProdutoRepository (o módulo 04 muda isso).
+
+### Lista todos os produtos (começa vazia): 200 []
+GET http://localhost:8080/produtos
+
+### Cadastra um produto válido: 200 {"id":1,"nome":"Teclado","preco":150.0,"precoPix":135.0}
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Teclado",
+  "preco": 150.0
+}
+
+### Cadastra outro produto válido: 200 com id 2
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Mouse",
+  "preco": 80.0
+}
+
+### Sem o campo preco: deve responder 400 (com double, seria cadastrado com preço 0.0)
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Monitor"
+}
+
+### Preço negativo: deve responder 400
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Monitor",
+  "preco": -10
+}
+
+### Sem nome: deve responder 400
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "preco": 50.0
+}
+
+### Busca pelo id: 200
+GET http://localhost:8080/produtos/1
+
+### Busca um id que não existe: deve responder 404
+GET http://localhost:8080/produtos/99

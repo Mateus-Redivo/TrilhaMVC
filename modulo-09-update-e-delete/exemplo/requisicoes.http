@@ -1,0 +1,153 @@
+### Lista os 3 produtos do data.sql (200)
+GET http://localhost:8080/produtos
+
+### Busca o produto 1 antes de alterar (200)
+GET http://localhost:8080/produtos/1
+
+### PUT: substitui nome, preço e custo do produto 1 (200)
+PUT http://localhost:8080/produtos/1
+Content-Type: application/json
+
+{
+  "nome": "Teclado Mecanico",
+  "preco": 250.0,
+  "custo": 160.0
+}
+
+### O mesmo PUT de novo: mesma resposta, mesmo estado (PUT é idempotente)
+PUT http://localhost:8080/produtos/1
+Content-Type: application/json
+
+{
+  "nome": "Teclado Mecanico",
+  "preco": 250.0,
+  "custo": 160.0
+}
+
+### PUT sem o custo: responde 200, mas o custo vira null (confira no console do H2)
+PUT http://localhost:8080/produtos/1
+Content-Type: application/json
+
+{
+  "nome": "Teclado Mecanico",
+  "preco": 250.0
+}
+
+### PATCH: muda só o preço do produto 2; nome e custo continuam (200)
+PATCH http://localhost:8080/produtos/2
+Content-Type: application/json
+
+{
+  "preco": 70.0
+}
+
+### PATCH: muda só o nome do produto 2; o preço continua 70.0 (200)
+PATCH http://localhost:8080/produtos/2
+Content-Type: application/json
+
+{
+  "nome": "Mouse sem fio"
+}
+
+### PATCH com corpo vazio: nada muda, responde 200 com o produto como está
+PATCH http://localhost:8080/produtos/2
+Content-Type: application/json
+
+{
+}
+
+### O id do corpo é ignorado: quem é alterado é o 3, o da URL (200, "id": 3)
+PUT http://localhost:8080/produtos/3
+Content-Type: application/json
+
+{
+  "id": 2,
+  "nome": "Monitor 27 polegadas",
+  "preco": 1200.0,
+  "custo": 800.0
+}
+
+### O produto 2 não foi afetado pelo PUT anterior (200)
+GET http://localhost:8080/produtos/2
+
+### PUT num id que não existe: deve responder 404
+PUT http://localhost:8080/produtos/99
+Content-Type: application/json
+
+{
+  "nome": "Fantasma",
+  "preco": 10.0
+}
+
+### PATCH num id que não existe: deve responder 404
+PATCH http://localhost:8080/produtos/99
+Content-Type: application/json
+
+{
+  "preco": 10.0
+}
+
+### PUT com nome vazio: deve responder 400
+PUT http://localhost:8080/produtos/1
+Content-Type: application/json
+
+{
+  "nome": "",
+  "preco": 100.0
+}
+
+### PUT sem preço: deve responder 400 (no PUT, todos os campos obrigatórios precisam vir)
+PUT http://localhost:8080/produtos/1
+Content-Type: application/json
+
+{
+  "nome": "Teclado"
+}
+
+### PATCH com nome só de espaços: deve responder 400
+PATCH http://localhost:8080/produtos/1
+Content-Type: application/json
+
+{
+  "nome": "   "
+}
+
+### PATCH com preço negativo: deve responder 400
+PATCH http://localhost:8080/produtos/1
+Content-Type: application/json
+
+{
+  "preco": -5.0
+}
+
+### DELETE do produto 3: deve responder 204, sem corpo
+DELETE http://localhost:8080/produtos/3
+
+### O mesmo DELETE de novo: deve responder 404 (o estado do servidor é o mesmo: idempotente)
+DELETE http://localhost:8080/produtos/3
+
+### O produto 3 não existe mais: deve responder 404
+GET http://localhost:8080/produtos/3
+
+### POST: cria um produto novo (201, id 4)
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Webcam",
+  "preco": 190.0,
+  "custo": 110.0
+}
+
+### O mesmo POST de novo: cria OUTRO produto (201, id 5). POST não é idempotente
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Webcam",
+  "preco": 190.0,
+  "custo": 110.0
+}
+
+### Lista final: produtos 1, 2, 4 e 5 (200)
+GET http://localhost:8080/produtos

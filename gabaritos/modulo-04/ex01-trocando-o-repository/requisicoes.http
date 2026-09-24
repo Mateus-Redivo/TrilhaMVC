@@ -1,0 +1,47 @@
+# Depois de rodar tudo, confira no console do H2 (jdbc:h2:mem:biblioteca, usuário sa, senha em branco):
+#   SELECT * FROM LIVRO;   -> os livros cadastrados pela API estão na tabela
+
+### Total com a API recém-iniciada: "Total de livros: 0"
+GET http://localhost:8080/estatisticas/total-de-livros
+
+### Lista vazia: 200 []
+GET http://localhost:8080/livros
+
+### Cadastra: 200 {"anoPublicacao":1899,"autor":"Machado de Assis","id":1,"titulo":"Dom Casmurro"}
+POST http://localhost:8080/livros
+Content-Type: application/json
+
+{ "titulo": "Dom Casmurro", "autor": "Machado de Assis", "anoPublicacao": 1899 }
+
+### Manda "id": 1 no corpo: nasce o livro 2, o Dom Casmurro continua intacto
+POST http://localhost:8080/livros
+Content-Type: application/json
+
+{ "id": 1, "titulo": "O Alquimista", "autor": "Paulo Coelho", "anoPublicacao": 1988 }
+
+### Confere o livro 1: continua sendo o Dom Casmurro
+GET http://localhost:8080/livros/1
+
+### Sem título: 400 "Erro: o titulo e obrigatorio"
+POST http://localhost:8080/livros
+Content-Type: application/json
+
+{ "titulo": "", "autor": "Fulano", "anoPublicacao": 2020 }
+
+### Sem autor: 400 "Erro: o autor e obrigatorio"
+POST http://localhost:8080/livros
+Content-Type: application/json
+
+{ "titulo": "Sem Autor", "anoPublicacao": 2020 }
+
+### Sem ano: 400 "Erro: o ano de publicacao deve ser maior que zero"
+POST http://localhost:8080/livros
+Content-Type: application/json
+
+{ "titulo": "Sem Ano", "autor": "Fulano" }
+
+### Id inexistente: 404
+GET http://localhost:8080/livros/99
+
+### O outro Controller enxerga os mesmos dados: "Total de livros: 2"
+GET http://localhost:8080/estatisticas/total-de-livros

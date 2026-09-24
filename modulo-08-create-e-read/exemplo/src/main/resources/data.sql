@@ -1,0 +1,3 @@
+INSERT INTO produto (nome, preco, custo, data_cadastro) VALUES ('Teclado', 150.0, 90.0, CURRENT_TIMESTAMP);
+INSERT INTO produto (nome, preco, custo, data_cadastro) VALUES ('Mouse', 80.0, 45.0, CURRENT_TIMESTAMP);
+INSERT INTO produto (nome, preco, custo, data_cadastro) VALUES ('Monitor', 900.0, 700.0, CURRENT_TIMESTAMP);

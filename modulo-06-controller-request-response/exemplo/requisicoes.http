@@ -1,0 +1,93 @@
+### Lista os 3 produtos do data.sql: 200
+GET http://localhost:8080/produtos
+
+### Busca um produto que existe: 200 com o produto no corpo
+GET http://localhost:8080/produtos/1
+
+### Busca um produto que não existe: 404 sem corpo
+GET http://localhost:8080/produtos/99
+
+### Cadastra um produto: 201 Created, cabeçalho Location: /produtos/4 e o produto no corpo
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Webcam",
+  "preco": 200.0
+}
+
+### Segue o Location da resposta anterior: 200 com a Webcam
+GET http://localhost:8080/produtos/4
+
+### Nome só com espaços: 400 com a mensagem de erro
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "   ",
+  "preco": 50.0
+}
+
+### Sem o campo preco: 400 (o preco chega como null)
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Cabo HDMI"
+}
+
+### Preço negativo: 400
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Cabo HDMI",
+  "preco": -5
+}
+
+### Sem a linha Content-Type: 415 Unsupported Media Type (o seu método nem é chamado)
+POST http://localhost:8080/produtos
+
+{
+  "nome": "Cabo HDMI",
+  "preco": 50.0
+}
+
+### Preço com texto que não é número: 400 (o JSON não cabe no Produto)
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Cabo HDMI",
+  "preco": "abc"
+}
+
+### JSON malformado (falta a chave de fechamento): 400
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Cabo HDMI",
+  "preco": 50.0
+
+### Campo que o Produto não tem: ignorado, 201 com /produtos/5
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Cabo HDMI",
+  "preco": 50.0,
+  "cor": "azul"
+}
+
+### Remove o Monitor (3): 204 sem corpo
+DELETE http://localhost:8080/produtos/3
+
+### Remove de novo: agora ele não existe, 404
+DELETE http://localhost:8080/produtos/3
+
+### Confirma que sumiu: 404
+GET http://localhost:8080/produtos/3
+
+### PUT não existe mais neste módulo (volta no 09): 405
+PUT http://localhost:8080/produtos/1

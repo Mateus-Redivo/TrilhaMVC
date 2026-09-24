@@ -1,0 +1,96 @@
+### Estado inicial: os 3 lanches do data.sql (200)
+GET http://localhost:8080/lanches
+
+### Prova 1: PATCH só do estoque da coxinha (200)
+PATCH http://localhost:8080/lanches/2
+Content-Type: application/json
+
+{
+  "estoque": 5
+}
+
+### Prova 1: nome "Coxinha", preco 6.0 e disponivel true continuam (200)
+GET http://localhost:8080/lanches/2
+
+### Prova 2: PATCH só do preço da coxinha (200)
+PATCH http://localhost:8080/lanches/2
+Content-Type: application/json
+
+{
+  "preco": 6.5
+}
+
+### Prova 2: estoque continua 5 e disponivel continua true (200)
+GET http://localhost:8080/lanches/2
+
+### Prova 3: PATCH só da disponibilidade da coxinha (200)
+PATCH http://localhost:8080/lanches/2
+Content-Type: application/json
+
+{
+  "disponivel": false
+}
+
+### Prova 3: preco 6.5 e estoque 5 continuam (200)
+GET http://localhost:8080/lanches/2
+
+### Prova 4: PATCH só do nome da coxinha (200)
+PATCH http://localhost:8080/lanches/2
+Content-Type: application/json
+
+{
+  "nome": "Coxinha de frango"
+}
+
+### Prova 4: preco 6.5, estoque 5 e disponivel false continuam (200)
+GET http://localhost:8080/lanches/2
+
+### Preço zero é legítimo: o pão de queijo vira cortesia (200, "preco": 0.0)
+PATCH http://localhost:8080/lanches/1
+Content-Type: application/json
+
+{
+  "preco": 0
+}
+
+### Preço zero não mexeu em estoque (30) nem em disponivel (true) (200)
+GET http://localhost:8080/lanches/1
+
+### PATCH com corpo vazio: nada muda (200)
+PATCH http://localhost:8080/lanches/3
+Content-Type: application/json
+
+{
+}
+
+### Nome só com espaços: 400
+PATCH http://localhost:8080/lanches/1
+Content-Type: application/json
+
+{
+  "nome": "  "
+}
+
+### Preço negativo: 400
+PATCH http://localhost:8080/lanches/1
+Content-Type: application/json
+
+{
+  "preco": -1
+}
+
+### Estoque negativo: 400
+PATCH http://localhost:8080/lanches/1
+Content-Type: application/json
+
+{
+  "estoque": -3
+}
+
+### Lanche que não existe: 404
+PATCH http://localhost:8080/lanches/99
+Content-Type: application/json
+
+{
+  "estoque": 1
+}

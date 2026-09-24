@@ -1,0 +1,51 @@
+### Lista as 2 tarefas do data.sql: 200
+GET http://localhost:8080/tarefas
+
+### Tarefa que existe: 200
+GET http://localhost:8080/tarefas/2
+
+### Tarefa que não existe: 404
+GET http://localhost:8080/tarefas/99
+
+### Cria uma tarefa tentando já nascer concluída: 201, Location: /tarefas/3, "concluida": false
+# @name criar
+POST http://localhost:8080/tarefas
+Content-Type: application/json
+
+{
+  "titulo": "Revisar status HTTP",
+  "concluida": true
+}
+
+### Segue o Location da resposta anterior, sem digitar o id: 200 com a tarefa 3
+GET http://localhost:8080{{criar.response.headers.Location}}
+
+### Sem título: 400
+POST http://localhost:8080/tarefas
+Content-Type: application/json
+
+{
+  "descricao": "sem titulo"
+}
+
+### Título só com espaços: 400
+POST http://localhost:8080/tarefas
+Content-Type: application/json
+
+{
+  "titulo": "   "
+}
+
+### Título com 121 caracteres: 400
+POST http://localhost:8080/tarefas
+Content-Type: application/json
+
+{
+  "titulo": "Uma tarefa com um titulo comprido demais para caber na coluna do banco, que aceita no maximo cento e vinte caracteres, ok"
+}
+
+### Remove a tarefa criada, de novo pelo Location: 204
+DELETE http://localhost:8080{{criar.response.headers.Location}}
+
+### Remove de novo: 404
+DELETE http://localhost:8080{{criar.response.headers.Location}}

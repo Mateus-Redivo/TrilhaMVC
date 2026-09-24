@@ -1,0 +1,43 @@
+# Rode de cima para baixo com a API recém-iniciada: o data.sql já cadastrou os ids 1, 2 e 3.
+
+### Lista as 3 músicas do data.sql: 200
+GET http://localhost:8080/musicas
+
+### Quantidade: 200 com o número 3
+GET http://localhost:8080/musicas/quantidade
+
+### Sem artista no banco: 200 {"artista":"Desconhecido","duracaoSegundos":130,"id":2,"titulo":"Vinheta"}
+GET http://localhost:8080/musicas/2
+
+### Duração total: 250 + 130 + 200 = 580 s -> "9 min 40 s"
+GET http://localhost:8080/musicas/duracao-total
+
+### Título com espaços: 200 {"artista":"Titas","duracaoSegundos":205,"id":4,"titulo":"Epitafio"}
+POST http://localhost:8080/musicas
+Content-Type: application/json
+
+{ "titulo": "   Epitafio   ", "artista": "Titas", "duracaoSegundos": 205 }
+
+### Título vazio: 400 "Erro: o titulo e obrigatorio"
+POST http://localhost:8080/musicas
+Content-Type: application/json
+
+{ "titulo": "   ", "duracaoSegundos": 100 }
+
+### Duração zero: 400 "Erro: a duracao deve ser maior que zero"
+POST http://localhost:8080/musicas
+Content-Type: application/json
+
+{ "titulo": "Silencio", "duracaoSegundos": 0 }
+
+### Duração ausente: 400 "Erro: a duracao deve ser maior que zero"
+POST http://localhost:8080/musicas
+Content-Type: application/json
+
+{ "titulo": "Sem Duracao" }
+
+### Id inexistente: 404
+GET http://localhost:8080/musicas/99
+
+### Duração total com a Epitafio: 785 s -> "13 min 5 s"
+GET http://localhost:8080/musicas/duracao-total

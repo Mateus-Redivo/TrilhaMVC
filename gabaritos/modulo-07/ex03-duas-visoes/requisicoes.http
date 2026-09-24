@@ -1,0 +1,8 @@
+### Lista resumida: só cargaHoraria, id e nome de cada curso
+GET http://localhost:8080/cursos
+
+### Detalhe completo: os seis campos
+GET http://localhost:8080/cursos/1
+
+### Curso que não existe: 404
+GET http://localhost:8080/cursos/99

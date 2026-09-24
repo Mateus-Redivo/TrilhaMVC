@@ -1,0 +1,8 @@
+### Nome
+GET http://localhost:8080/nome
+
+### Curso
+GET http://localhost:8080/curso
+
+### Cartão completo
+GET http://localhost:8080/cartao

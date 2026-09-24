@@ -1,0 +1,363 @@
+# Central de chamados: roteiro completo de requisições.
+# Rode de cima para baixo com a API recém-iniciada: os ids dependem da ordem.
+# O data.sql já criou os setores 1 a 3, os técnicos 1 a 3 e os chamados 1 a 6.
+
+### Setores: lista os 3 setores do data.sql, deve responder 200
+GET http://localhost:8080/setores
+
+### Setores: busca o setor 2 (Biblioteca), deve responder 200
+GET http://localhost:8080/setores/2
+
+### Setores: id que não existe, deve responder 404 "setor 99 nao encontrado"
+GET http://localhost:8080/setores/99
+
+### Setores: id que não é número, deve responder 400 "valor invalido para o parametro id"
+GET http://localhost:8080/setores/abc
+
+### Setores: cadastra a Cantina, deve responder 201 com o id 4 e o cabeçalho Location
+POST http://localhost:8080/setores
+Content-Type: application/json
+
+{
+  "nome": "Cantina"
+}
+
+### Setores: nome em branco, deve responder 400 com o campo "nome"
+POST http://localhost:8080/setores
+Content-Type: application/json
+
+{
+  "nome": "   "
+}
+
+### Setores: renomeia o setor 4, deve responder 200
+PUT http://localhost:8080/setores/4
+Content-Type: application/json
+
+{
+  "nome": "Cantina e Refeitorio"
+}
+
+### Setores: PUT num id que não existe, deve responder 404
+PUT http://localhost:8080/setores/99
+Content-Type: application/json
+
+{
+  "nome": "Setor Fantasma"
+}
+
+### Setores: PUT com nome vazio, deve responder 400 com o campo "nome"
+PUT http://localhost:8080/setores/4
+Content-Type: application/json
+
+{
+  "nome": ""
+}
+
+### Setores: chamados da Secretaria (1 e 4), deve responder 200
+GET http://localhost:8080/setores/1/chamados
+
+### Setores: chamados de um setor que não existe, deve responder 404
+GET http://localhost:8080/setores/99/chamados
+
+### Setores: apagar a Secretaria, que tem chamados, deve responder 409
+DELETE http://localhost:8080/setores/1
+
+### Setores: apagar a Cantina (sem chamados), deve responder 204 sem corpo
+DELETE http://localhost:8080/setores/4
+
+### Setores: apagar de novo, deve responder 404 (o estado do servidor não mudou: DELETE é idempotente)
+DELETE http://localhost:8080/setores/4
+
+### Setores: POST com "id" no corpo, o id é ignorado: cria o setor 5, não sobrescreve o 1
+POST http://localhost:8080/setores
+Content-Type: application/json
+
+{
+  "id": 1,
+  "nome": "Coordenacao"
+}
+
+### Setores: confirma que o setor 1 continua sendo a Secretaria, deve responder 200
+GET http://localhost:8080/setores/1
+
+### Técnicos: lista os 3 técnicos, deve responder 200 SEM o campo senha
+GET http://localhost:8080/tecnicos
+
+### Técnicos: busca a Carla (inativa), deve responder 200 com "ativo": false
+GET http://localhost:8080/tecnicos/3
+
+### Técnicos: id que não existe, deve responder 404
+GET http://localhost:8080/tecnicos/99
+
+### Técnicos: cadastra o Diego, deve responder 201 com o id 4, "ativo": true e sem senha
+POST http://localhost:8080/tecnicos
+Content-Type: application/json
+
+{
+  "nome": "Diego Rocha",
+  "email": "diego.rocha@escola.edu.br",
+  "senha": "diego12345"
+}
+
+### Técnicos: e-mail já usado (com maiúsculas), deve responder 409
+POST http://localhost:8080/tecnicos
+Content-Type: application/json
+
+{
+  "nome": "Ana Clara",
+  "email": "ANA.SOUZA@escola.edu.br",
+  "senha": "outra12345"
+}
+
+### Técnicos: três campos inválidos de uma vez, deve responder 400 com "email", "nome" e "senha"
+POST http://localhost:8080/tecnicos
+Content-Type: application/json
+
+{
+  "nome": "",
+  "email": "diego",
+  "senha": "123"
+}
+
+### Técnicos: chamados da Ana (1 e 5), deve responder 200
+GET http://localhost:8080/tecnicos/1/chamados
+
+### Técnicos: a Carla não tem chamados, deve responder 200 com [] (lista vazia não é erro)
+GET http://localhost:8080/tecnicos/3/chamados
+
+### Técnicos: chamados de um técnico que não existe, deve responder 404
+GET http://localhost:8080/tecnicos/99/chamados
+
+### Chamados: lista os 6 chamados do data.sql, deve responder 200
+GET http://localhost:8080/chamados
+
+### Chamados: filtro por status, deve responder 200 com os chamados 3, 4 e 5
+GET http://localhost:8080/chamados?status=ABERTO
+
+### Chamados: filtro por prioridade, deve responder 200 com os chamados 2, 3 e 6
+GET http://localhost:8080/chamados?prioridade=ALTA
+
+### Chamados: os dois filtros juntos, deve responder 200 só com o chamado 3
+GET http://localhost:8080/chamados?status=ABERTO&prioridade=ALTA
+
+### Chamados: enum em minúsculas não converte, deve responder 400 "valor invalido para o parametro status"
+GET http://localhost:8080/chamados?status=aberto
+
+### Chamados: status que não existe, deve responder 400
+GET http://localhost:8080/chamados?status=FECHADO
+
+### Chamados: resumo por status, deve responder 200 {"ABERTO": 3, "EM_ATENDIMENTO": 1, "RESOLVIDO": 2}
+GET http://localhost:8080/chamados/resumo
+
+### Chamados: busca o chamado 2, com setor e técnico dentro (e sem a senha do técnico), deve responder 200
+GET http://localhost:8080/chamados/2
+
+### Chamados: id que não existe, deve responder 404
+GET http://localhost:8080/chamados/99
+
+### Chamados: abre um chamado, deve responder 201 com o id 7, status ABERTO e tecnico null
+POST http://localhost:8080/chamados
+Content-Type: application/json
+
+{
+  "titulo": "Teclado com teclas falhando",
+  "descricao": "As teclas A e S nao respondem.",
+  "prioridade": "MEDIA",
+  "setor": { "id": 2 }
+}
+
+### Chamados: tenta escolher status, data e técnico, deve responder 201 com o id 8, mas ABERTO, data de agora e sem técnico (READ_ONLY)
+POST http://localhost:8080/chamados
+Content-Type: application/json
+
+{
+  "titulo": "Cadeira quebrada",
+  "prioridade": "BAIXA",
+  "setor": { "id": 1 },
+  "status": "RESOLVIDO",
+  "dataAbertura": "01/01/2020 00:00",
+  "tecnico": { "id": 1 }
+}
+
+### Chamados: sem título, prioridade e setor, deve responder 400 com os três campos
+POST http://localhost:8080/chamados
+Content-Type: application/json
+
+{
+  "descricao": "Esqueci o resto"
+}
+
+### Chamados: prioridade que não existe no enum, deve responder 400 "corpo da requisicao invalido"
+POST http://localhost:8080/chamados
+Content-Type: application/json
+
+{
+  "titulo": "Internet lenta",
+  "prioridade": "URGENTE",
+  "setor": { "id": 1 }
+}
+
+### Chamados: setor que não existe, deve responder 404 "setor 99 nao encontrado"
+POST http://localhost:8080/chamados
+Content-Type: application/json
+
+{
+  "titulo": "Internet lenta",
+  "prioridade": "ALTA",
+  "setor": { "id": 99 }
+}
+
+### Chamados: sem a linha Content-Type, deve responder 415
+POST http://localhost:8080/chamados
+
+{
+  "titulo": "Internet lenta",
+  "prioridade": "ALTA",
+  "setor": { "id": 1 }
+}
+
+### Chamados: JSON malformado (falta uma aspa), deve responder 400 "corpo da requisicao invalido"
+POST http://localhost:8080/chamados
+Content-Type: application/json
+
+{
+  "titulo": "Internet lenta,
+  "prioridade": "ALTA"
+}
+
+### Ciclo de vida: o chamado 7 ainda não tem técnico, então não pode entrar em atendimento: 409
+PATCH http://localhost:8080/chamados/7/status
+Content-Type: application/json
+
+{
+  "status": "EM_ATENDIMENTO"
+}
+
+### Ciclo de vida: a Carla (3) está inativa, deve responder 409
+PATCH http://localhost:8080/chamados/7/tecnico
+Content-Type: application/json
+
+{
+  "tecnicoId": 3
+}
+
+### Ciclo de vida: técnico que não existe, deve responder 404 "tecnico 99 nao encontrado"
+PATCH http://localhost:8080/chamados/7/tecnico
+Content-Type: application/json
+
+{
+  "tecnicoId": 99
+}
+
+### Ciclo de vida: corpo sem tecnicoId, deve responder 400 com o campo "tecnicoId"
+PATCH http://localhost:8080/chamados/7/tecnico
+Content-Type: application/json
+
+{
+}
+
+### Ciclo de vida: atribui o Bruno (2) ao chamado 7, deve responder 200
+PATCH http://localhost:8080/chamados/7/tecnico
+Content-Type: application/json
+
+{
+  "tecnicoId": 2
+}
+
+### Ciclo de vida: pular etapa (ABERTO -> RESOLVIDO), deve responder 409
+PATCH http://localhost:8080/chamados/7/status
+Content-Type: application/json
+
+{
+  "status": "RESOLVIDO"
+}
+
+### Ciclo de vida: agora com técnico, ABERTO -> EM_ATENDIMENTO, deve responder 200
+PATCH http://localhost:8080/chamados/7/status
+Content-Type: application/json
+
+{
+  "status": "EM_ATENDIMENTO"
+}
+
+### Ciclo de vida: repetir o mesmo PATCH, deve responder 409 (ele NÃO é idempotente aqui)
+PATCH http://localhost:8080/chamados/7/status
+Content-Type: application/json
+
+{
+  "status": "EM_ATENDIMENTO"
+}
+
+### Ciclo de vida: EM_ATENDIMENTO -> RESOLVIDO, deve responder 200
+PATCH http://localhost:8080/chamados/7/status
+Content-Type: application/json
+
+{
+  "status": "RESOLVIDO"
+}
+
+### Ciclo de vida: RESOLVIDO não volta, deve responder 409
+PATCH http://localhost:8080/chamados/7/status
+Content-Type: application/json
+
+{
+  "status": "ABERTO"
+}
+
+### Ciclo de vida: chamado resolvido não troca de técnico, deve responder 409
+PATCH http://localhost:8080/chamados/7/tecnico
+Content-Type: application/json
+
+{
+  "tecnicoId": 1
+}
+
+### Ciclo de vida: status que não existe no enum, deve responder 400 "corpo da requisicao invalido"
+PATCH http://localhost:8080/chamados/7/status
+Content-Type: application/json
+
+{
+  "status": "CONCLUIDO"
+}
+
+### Ciclo de vida: corpo sem status, deve responder 400 com o campo "status"
+PATCH http://localhost:8080/chamados/7/status
+Content-Type: application/json
+
+{
+}
+
+### Ciclo de vida: chamado que não existe, deve responder 404 "chamado 99 nao encontrado"
+PATCH http://localhost:8080/chamados/99/status
+Content-Type: application/json
+
+{
+  "status": "EM_ATENDIMENTO"
+}
+
+### Chamados: apagar o chamado 7 (RESOLVIDO), deve responder 409
+DELETE http://localhost:8080/chamados/7
+
+### Chamados: apagar o chamado 8 (ABERTO), deve responder 204 sem corpo
+DELETE http://localhost:8080/chamados/8
+
+### Chamados: apagar de novo, deve responder 404
+DELETE http://localhost:8080/chamados/8
+
+### Chamados: resumo depois do roteiro, deve responder 200 {"ABERTO": 3, "EM_ATENDIMENTO": 1, "RESOLVIDO": 3}
+GET http://localhost:8080/chamados/resumo
+
+### Rotas: caminho que não existe, deve responder 404 "rota nao encontrada"
+GET http://localhost:8080/chamados-abertos
+
+### Rotas: /chamados não aceita DELETE sem id, deve responder 405
+DELETE http://localhost:8080/chamados
+
+### Rotas: chamados não têm PUT (só PATCH de status e de técnico), deve responder 405
+PUT http://localhost:8080/chamados/1
+Content-Type: application/json
+
+{
+  "titulo": "Tentando trocar tudo"
+}

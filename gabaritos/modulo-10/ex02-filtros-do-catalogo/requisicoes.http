@@ -1,0 +1,50 @@
+### Sem filtro: os 8 filmes em ordem de título, de "A Origem" a "Parasita" (200)
+GET http://localhost:8080/filmes
+
+### Gênero em maiúsculas: Ainda Estou Aqui, Central do Brasil, Cidade de Deus (200)
+GET http://localhost:8080/filmes?genero=DRAMA
+
+### Mesmo gênero em minúsculas: mesmo resultado (200)
+GET http://localhost:8080/filmes?genero=drama
+
+### Gênero que não existe no catálogo: 200 com []
+GET http://localhost:8080/filmes?genero=musical
+
+### Gênero vazio conta como "sem filtro": os 8 filmes (200)
+GET http://localhost:8080/filmes?genero=
+
+### Lançados entre 1990 e 1999: Jurassic Park (1993) e Central do Brasil (1998) (200)
+GET http://localhost:8080/filmes/lancados-entre?inicio=1990&fim=1999
+
+### As pontas entram: 2002 a 2002 traz Cidade de Deus (200)
+GET http://localhost:8080/filmes/lancados-entre?inicio=2002&fim=2002
+
+### Sem o fim: 400
+GET http://localhost:8080/filmes/lancados-entre?inicio=2000
+
+### Início maior que o fim: 400 com a mensagem do Controller
+GET http://localhost:8080/filmes/lancados-entre?inicio=2020&fim=2000
+
+### Ano que não é número: 400
+GET http://localhost:8080/filmes/lancados-entre?inicio=abc&fim=2000
+
+### O CRUD continua: busca o filme 5 (200)
+GET http://localhost:8080/filmes/5
+
+### Cadastra um drama novo (201, id 9)
+POST http://localhost:8080/filmes
+Content-Type: application/json
+
+{
+  "titulo": "Que Horas Ela Volta",
+  "diretor": "Anna Muylaert",
+  "anoLancamento": 2015,
+  "duracaoMinutos": 112,
+  "genero": "Drama"
+}
+
+### Agora são 4 dramas, em ordem de título (200)
+GET http://localhost:8080/filmes?genero=drama
+
+### Remove o filme 9 (204)
+DELETE http://localhost:8080/filmes/9

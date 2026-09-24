@@ -1,0 +1,49 @@
+### Lista os 3 contatos do data.sql
+GET http://localhost:8080/contatos
+
+### Busca o contato 2
+GET http://localhost:8080/contatos/2
+
+### Contato que não existe: 404
+GET http://localhost:8080/contatos/99
+
+### Favoritos: Ana e Carla ("favoritos" não é confundido com um id)
+GET http://localhost:8080/contatos/favoritos
+
+### Quantidade: 3
+GET http://localhost:8080/contatos/quantidade
+
+### Cadastra um contato: vira o id 4
+POST http://localhost:8080/contatos
+Content-Type: application/json
+
+{
+  "nome": "Diego Rocha",
+  "telefone": "11 94444-4444"
+}
+
+### Cadastra sem nome: 400
+POST http://localhost:8080/contatos
+Content-Type: application/json
+
+{
+  "telefone": "11 95555-5555"
+}
+
+### Marca o Bruno (2) como favorito
+PUT http://localhost:8080/contatos/2/favorito
+
+### Desmarca o Bruno (2)
+DELETE http://localhost:8080/contatos/2/favorito
+
+### Favorito de contato que não existe: 404
+PUT http://localhost:8080/contatos/99/favorito
+
+### Remove o contato 4
+DELETE http://localhost:8080/contatos/4
+
+### Remove um contato que não existe: 404
+DELETE http://localhost:8080/contatos/99
+
+### A rota antiga não existe mais: 404
+GET http://localhost:8080/contato/deletar/2

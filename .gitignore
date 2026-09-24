@@ -1,0 +1,9 @@
+# Build do Maven
+target/
+
+# Editor
+.vscode/
+.idea/
+
+# Solucoes pessoais dos alunos
+minhas-solucoes/

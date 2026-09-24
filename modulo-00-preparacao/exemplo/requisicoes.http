@@ -1,0 +1,5 @@
+### Deve responder 200 com o texto "Ola, API!"
+GET http://localhost:8080/ola
+
+### Rota que não existe: deve responder 404
+GET http://localhost:8080/nao-existe

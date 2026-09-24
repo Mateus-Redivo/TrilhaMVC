@@ -1,0 +1,68 @@
+### Lista os 3 produtos do data.sql: GET /produtos chama listar()
+GET http://localhost:8080/produtos
+
+### Busca pelo id: /produtos/2 chama buscar() com id = 2 (Mouse)
+GET http://localhost:8080/produtos/2
+
+### Busca um id que não existe: deve responder 404
+GET http://localhost:8080/produtos/99
+
+### Caminho fixo: /produtos/quantidade chama contar(), e não buscar(). Deve responder 3
+GET http://localhost:8080/produtos/quantidade
+
+### Dois @PathVariable: produto 1 (Teclado, 150.0) em 3 parcelas. Deve responder "3x de R$ 50,00"
+GET http://localhost:8080/produtos/1/parcelas/3
+
+### Dois @PathVariable: produto 3 (Monitor, 900.0) em 10 parcelas. Deve responder "10x de R$ 90,00"
+GET http://localhost:8080/produtos/3/parcelas/10
+
+### Zero parcelas: deve responder 400
+GET http://localhost:8080/produtos/1/parcelas/0
+
+### Parcelas de um produto que não existe: deve responder 404
+GET http://localhost:8080/produtos/99/parcelas/3
+
+### Cadastra um produto: POST /produtos chama cadastrar(). Ainda responde 200 (o 201 vem no módulo 06)
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Webcam",
+  "preco": 200.0
+}
+
+### Cadastra com nome vazio: deve responder 400
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "",
+  "preco": 200.0
+}
+
+### Mesmo caminho /produtos/3, verbo PUT: chama atualizar()
+PUT http://localhost:8080/produtos/3
+
+### Mesmo caminho /produtos/3, verbo PATCH: chama alterar()
+PATCH http://localhost:8080/produtos/3
+
+### Mesmo caminho /produtos/3, verbo DELETE: chama remover() (ainda não apaga nada)
+DELETE http://localhost:8080/produtos/3
+
+### O produto 3 continua lá, porque o DELETE ainda é provisório
+GET http://localhost:8080/produtos/3
+
+### "abc" não vira Long: deve responder 400
+GET http://localhost:8080/produtos/abc
+
+### "abc" não vira int: deve responder 400
+GET http://localhost:8080/produtos/1/parcelas/abc
+
+### O caminho existe, mas não para DELETE: deve responder 405
+DELETE http://localhost:8080/produtos
+
+### Caminho no singular: não existe rota, deve responder 404
+GET http://localhost:8080/produto/1
+
+### Barra no final: é outro caminho, deve responder 404
+GET http://localhost:8080/produtos/

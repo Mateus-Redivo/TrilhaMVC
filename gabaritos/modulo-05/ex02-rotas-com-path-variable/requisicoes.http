@@ -1,0 +1,32 @@
+### Lista os 6 alunos do data.sql
+GET http://localhost:8080/alunos
+
+### Busca o aluno 4 (Diego Rocha)
+GET http://localhost:8080/alunos/4
+
+### Aluno que não existe: 404
+GET http://localhost:8080/alunos/99
+
+### "abc" não vira Long: 400
+GET http://localhost:8080/alunos/abc
+
+### Alunos da turma 2: Diego e Elisa
+GET http://localhost:8080/turmas/2/alunos
+
+### Turma sem ninguém: 200 com lista vazia
+GET http://localhost:8080/turmas/9/alunos
+
+### Quantidade da turma 1: 3 (caminho fixo, não cai no {alunoId})
+GET http://localhost:8080/turmas/1/alunos/quantidade
+
+### Dois @PathVariable: Bruno (id 2) na turma 1
+GET http://localhost:8080/turmas/1/alunos/2
+
+### A Ana (id 1) existe, mas é da turma 1: 404
+GET http://localhost:8080/turmas/2/alunos/1
+
+### Aluno que não existe em nenhuma turma: 404
+GET http://localhost:8080/turmas/1/alunos/99
+
+### "abc" não vira Long: 400
+GET http://localhost:8080/turmas/1/alunos/abc

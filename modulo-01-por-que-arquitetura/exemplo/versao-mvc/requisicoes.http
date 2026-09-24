@@ -1,0 +1,35 @@
+### Lista todos os produtos (começa vazia)
+GET http://localhost:8080/produtos
+
+### Cadastra um produto válido
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Teclado",
+  "preco": 150.0
+}
+
+### Cadastra outro produto válido
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Mouse",
+  "preco": 80.0
+}
+
+### Tenta cadastrar com preço negativo: deve responder 400
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Monitor",
+  "preco": -10
+}
+
+### Busca pelo id
+GET http://localhost:8080/produtos/1
+
+### Busca um id que não existe: deve responder 404
+GET http://localhost:8080/produtos/99

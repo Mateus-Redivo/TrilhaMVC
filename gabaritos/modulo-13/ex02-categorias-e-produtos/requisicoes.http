@@ -1,0 +1,62 @@
+### Lista as categorias, cada uma com os seus produtos
+GET http://localhost:8080/categorias
+
+### Categoria 1 com a lista de produtos (cada produto sem a categoria)
+GET http://localhost:8080/categorias/1
+
+### Categoria inexistente: 404
+GET http://localhost:8080/categorias/99
+
+### Cadastra categoria: 201, Location /categorias/3. A lista "produtos" do corpo é ignorada
+POST http://localhost:8080/categorias
+Content-Type: application/json
+
+{ "nome": "Doces", "produtos": [ { "nome": "Brigadeiro", "preco": 3.0 } ] }
+
+### Categoria sem nome: 400
+POST http://localhost:8080/categorias
+Content-Type: application/json
+
+{ "nome": "" }
+
+### Lista os produtos, cada um com a categoria (sem a lista)
+GET http://localhost:8080/produtos
+
+### Produto 3 com a categoria
+GET http://localhost:8080/produtos/3
+
+### Produto inexistente: 404
+GET http://localhost:8080/produtos/99
+
+### Cadastra produto: 201, Location /produtos/5, categoria com nome preenchido
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{ "nome": "Agua", "preco": 4.0, "categoria": { "id": 1 } }
+
+### A categoria 1 agora tem três produtos
+GET http://localhost:8080/categorias/1
+
+### Categoria inexistente: 404
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{ "nome": "Bala", "preco": 1.0, "categoria": { "id": 99 } }
+
+### Sem categoria: 400 com o campo categoria
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{ "nome": "Bala", "preco": 1.0 }
+
+### Categoria sem id: 400
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{ "nome": "Bala", "preco": 1.0, "categoria": {} }
+
+### Preço negativo e nome vazio: 400 com os dois campos
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{ "nome": "", "preco": -1, "categoria": { "id": 1 } }

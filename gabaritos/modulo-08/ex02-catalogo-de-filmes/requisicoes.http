@@ -1,0 +1,73 @@
+### Lista os 3 filmes do data.sql (200)
+GET http://localhost:8080/filmes
+
+### Busca o filme 1 (200)
+GET http://localhost:8080/filmes/1
+
+### Busca um id que não existe: deve responder 404
+GET http://localhost:8080/filmes/99
+
+### Cadastra um filme válido: 201 com Location: /filmes/4
+POST http://localhost:8080/filmes
+Content-Type: application/json
+
+{
+  "titulo": "Ainda Estou Aqui",
+  "diretor": "Walter Salles",
+  "anoLancamento": 2024,
+  "duracaoMinutos": 137,
+  "genero": "Drama"
+}
+
+### Segue o Location: o filme 4 existe (200)
+GET http://localhost:8080/filmes/4
+
+### Tenta escolher o id: o "id" é ignorado e o filme recebe o 5 (201)
+POST http://localhost:8080/filmes
+Content-Type: application/json
+
+{
+  "id": 1,
+  "titulo": "Jurassic Park",
+  "diretor": "Steven Spielberg",
+  "anoLancamento": 1993,
+  "duracaoMinutos": 127,
+  "genero": "Aventura"
+}
+
+### O filme 1 continua sendo Cidade de Deus (200)
+GET http://localhost:8080/filmes/1
+
+### Sem título: deve responder 400
+POST http://localhost:8080/filmes
+Content-Type: application/json
+
+{
+  "duracaoMinutos": 100
+}
+
+### Título vazio: deve responder 400
+POST http://localhost:8080/filmes
+Content-Type: application/json
+
+{
+  "titulo": "",
+  "duracaoMinutos": 100
+}
+
+### Sem duração: deve responder 400
+POST http://localhost:8080/filmes
+Content-Type: application/json
+
+{
+  "titulo": "Filme sem duracao"
+}
+
+### Duração zero: deve responder 400
+POST http://localhost:8080/filmes
+Content-Type: application/json
+
+{
+  "titulo": "Filme instantaneo",
+  "duracaoMinutos": 0
+}

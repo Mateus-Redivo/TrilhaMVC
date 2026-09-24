@@ -1,0 +1,42 @@
+### Lista os 3 pets do data.sql: 200
+GET http://localhost:8080/pets
+
+### Pet que existe: 200 com o pet
+GET http://localhost:8080/pets/1
+
+### Pet que não existe: 404 sem corpo (antes: 200 com corpo vazio)
+GET http://localhost:8080/pets/99
+
+### Pet válido: 201, Location: /pets/4 (antes: 200)
+POST http://localhost:8080/pets
+Content-Type: application/json
+
+{
+  "nome": "Bolinha",
+  "especie": "hamster",
+  "idade": 1
+}
+
+### Sem nome: 400 com a mensagem (antes: 200 com a mensagem)
+POST http://localhost:8080/pets
+Content-Type: application/json
+
+{
+  "especie": "peixe"
+}
+
+### Idade negativa: 400 (antes: 200)
+POST http://localhost:8080/pets
+Content-Type: application/json
+
+{
+  "nome": "Nemo",
+  "especie": "peixe",
+  "idade": -1
+}
+
+### Remove o Rex (1): 204 sem corpo (antes: 200 com "Pet removido")
+DELETE http://localhost:8080/pets/1
+
+### Pet que não existe: 404 (antes: 200 com "Pet removido", sem remover nada)
+DELETE http://localhost:8080/pets/99

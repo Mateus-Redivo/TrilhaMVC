@@ -1,0 +1,104 @@
+### Lista os 2 eventos do data.sql, sem "periodoValido" no JSON (200)
+GET http://localhost:8080/eventos
+
+### Busca por id (200)
+GET http://localhost:8080/eventos/1
+
+### Id que não existe: 404
+GET http://localhost:8080/eventos/99
+
+### Cadastra um evento válido: 201 com o id 3
+POST http://localhost:8080/eventos
+Content-Type: application/json
+
+{
+  "nome": "Feira de Ciencias",
+  "local": "Quadra",
+  "dataInicio": "01/12/2026",
+  "dataFim": "03/12/2026",
+  "vagas": 300
+}
+
+### Evento de um dia só (fim igual ao início): 201 com o id 4
+POST http://localhost:8080/eventos
+Content-Type: application/json
+
+{
+  "nome": "Palestra de Carreira",
+  "local": "Auditorio",
+  "dataInicio": "05/12/2026",
+  "dataFim": "05/12/2026",
+  "vagas": 80
+}
+
+### Fim antes do início: 400 (@AssertTrue; no terminal aparece on field periodoValido)
+POST http://localhost:8080/eventos
+Content-Type: application/json
+
+{
+  "nome": "Evento ao Contrario",
+  "local": "Quadra",
+  "dataInicio": "10/12/2026",
+  "dataFim": "08/12/2026",
+  "vagas": 50
+}
+
+### Sem a data de fim: 400 só do @NotNull (o @AssertTrue devolve true e não duplica o erro)
+POST http://localhost:8080/eventos
+Content-Type: application/json
+
+{
+  "nome": "Evento Sem Fim",
+  "local": "Quadra",
+  "dataInicio": "10/12/2026",
+  "vagas": 50
+}
+
+### Vagas zero: 400 (@Positive)
+POST http://localhost:8080/eventos
+Content-Type: application/json
+
+{
+  "nome": "Evento Vazio",
+  "local": "Quadra",
+  "dataInicio": "10/12/2026",
+  "dataFim": "11/12/2026",
+  "vagas": 0
+}
+
+### Mandar "periodoValido": true não engana a regra: continua 400
+POST http://localhost:8080/eventos
+Content-Type: application/json
+
+{
+  "nome": "Evento Espertinho",
+  "local": "Quadra",
+  "dataInicio": "10/12/2026",
+  "dataFim": "08/12/2026",
+  "vagas": 50,
+  "periodoValido": true
+}
+
+### PUT que inverte as datas: 400 (a regra vale no PUT também)
+PUT http://localhost:8080/eventos/1
+Content-Type: application/json
+
+{
+  "nome": "Semana de Tecnologia",
+  "local": "Auditorio",
+  "dataInicio": "13/11/2026",
+  "dataFim": "09/11/2026",
+  "vagas": 120
+}
+
+### PUT válido: adia a Semana de Tecnologia (200)
+PUT http://localhost:8080/eventos/1
+Content-Type: application/json
+
+{
+  "nome": "Semana de Tecnologia",
+  "local": "Auditorio",
+  "dataInicio": "16/11/2026",
+  "dataFim": "20/11/2026",
+  "vagas": 120
+}

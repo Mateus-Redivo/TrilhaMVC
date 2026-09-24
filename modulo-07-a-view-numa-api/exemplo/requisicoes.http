@@ -1,0 +1,67 @@
+### Lista os 3 produtos: sem "custo" nem "margem", com "dataCadastro" formatada e "precoPix"
+GET http://localhost:8080/produtos
+
+### Um produto: os campos saem em ordem alfabética
+GET http://localhost:8080/produtos/1
+
+### Cadastra com custo: 201, e o custo NÃO aparece na resposta (WRITE_ONLY)
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Webcam",
+  "preco": 200.0,
+  "custo": 120.0
+}
+
+### Tenta escolher a data de cadastro: ignorada (READ_ONLY), sai a data de agora
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Cabo HDMI",
+  "preco": 50.0,
+  "custo": 20.0,
+  "dataCadastro": "01/01/2020 10:00"
+}
+
+### Tenta mandar a margem: ignorada, ela é sempre calculada (@JsonIgnore)
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Hub USB",
+  "preco": 60.0,
+  "margem": 999
+}
+
+### Tenta mandar o id 1: ignorado (READ_ONLY), cria um produto novo com /produtos/7
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "id": 1,
+  "nome": "Teclado sem fio",
+  "preco": 220.0
+}
+
+### O produto 1 continua sendo o Teclado original
+GET http://localhost:8080/produtos/1
+
+### Sem preço: 400
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Pendrive",
+  "custo": 10.0
+}
+
+### Busca um produto que não existe: 404
+GET http://localhost:8080/produtos/99
+
+### Remove o Monitor (3): 204
+DELETE http://localhost:8080/produtos/3
+
+### Remove de novo: 404
+DELETE http://localhost:8080/produtos/3

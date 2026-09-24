@@ -1,0 +1,154 @@
+### Lista os 8 produtos do data.sql em ordem de nome (200)
+GET http://localhost:8080/produtos
+
+### Filtra por nome: Teclado e Teclado Gamer (200)
+GET http://localhost:8080/produtos?nome=tec
+
+### Faixa de preço de 50 a 200: Teclado, Mouse e Webcam (200)
+GET http://localhost:8080/produtos/faixa-de-preco?minimo=50&maximo=200
+
+### Mínimo maior que o máximo: 400 com "campos": {"minimo": ...}
+GET http://localhost:8080/produtos/faixa-de-preco?minimo=300&maximo=100
+
+### Faltou o máximo: 400 "parametro obrigatorio ausente: maximo"
+GET http://localhost:8080/produtos/faixa-de-preco?minimo=50
+
+### Mínimo que não é número: 400 "valor invalido para o parametro minimo"
+GET http://localhost:8080/produtos/faixa-de-preco?minimo=abc&maximo=100
+
+### Baratos (até 100): Cabo HDMI, Mousepad e Mouse (200)
+GET http://localhost:8080/produtos/baratos
+
+### Busca pelo id: 200, agora sem ResponseEntity no Controller
+GET http://localhost:8080/produtos/1
+
+### Id que não existe: 404 "produto 99 nao encontrado"
+GET http://localhost:8080/produtos/99
+
+### Id que não é número: 400 "valor invalido para o parametro id"
+GET http://localhost:8080/produtos/abc
+
+### Rota que não existe: 404 "rota nao encontrada" (e não 500)
+GET http://localhost:8080/nao-existe
+
+### Cadastra um produto válido: 201 com o id 9
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Caixa de Som",
+  "preco": 120.0,
+  "custo": 70.0
+}
+
+### Nome repetido (maiúsculas não importam): 409 "ja existe um produto com o nome teclado"
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "teclado",
+  "preco": 99.0
+}
+
+### Três campos inválidos de uma vez: 400 com os três em "campos", em ordem alfabética
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "",
+  "preco": -1,
+  "custo": -1
+}
+
+### Sem o preço: 400 com "campos": {"preco": "o preco e obrigatorio"}
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Pendrive"
+}
+
+### JSON malformado (falta fechar a chave): 400 "corpo da requisicao invalido"
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Pendrive",
+  "preco": 40.0
+
+### Preço com tipo errado: 400 "corpo da requisicao invalido"
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Pendrive",
+  "preco": "quarenta"
+}
+
+### Sem a linha Content-Type: 415 "tipo de conteudo nao suportado, envie application/json"
+POST http://localhost:8080/produtos
+
+{
+  "nome": "Pendrive",
+  "preco": 40.0
+}
+
+### PUT válido no produto 9: 200
+PUT http://localhost:8080/produtos/9
+Content-Type: application/json
+
+{
+  "nome": "Caixa de Som Bluetooth",
+  "preco": 180.0,
+  "custo": 100.0
+}
+
+### PUT sem o preço: 400 com "campos"
+PUT http://localhost:8080/produtos/9
+Content-Type: application/json
+
+{
+  "nome": "Caixa de Som Bluetooth"
+}
+
+### PUT válido num id que não existe: 404 "produto 99 nao encontrado"
+PUT http://localhost:8080/produtos/99
+Content-Type: application/json
+
+{
+  "nome": "Fantasma",
+  "preco": 10.0
+}
+
+### PATCH só com o preço: 200
+PATCH http://localhost:8080/produtos/9
+Content-Type: application/json
+
+{
+  "preco": 159.9
+}
+
+### PATCH com preço negativo: 400 no MESMO formato do @Valid, com "campos"
+PATCH http://localhost:8080/produtos/9
+Content-Type: application/json
+
+{
+  "preco": -1
+}
+
+### PATCH num id que não existe: 404
+PATCH http://localhost:8080/produtos/99
+Content-Type: application/json
+
+{
+  "preco": 10.0
+}
+
+### DELETE sem id: 405 "metodo DELETE nao permitido nesta rota"
+DELETE http://localhost:8080/produtos
+
+### Remove o produto 9: 204
+DELETE http://localhost:8080/produtos/9
+
+### Remove de novo: 404 "produto 9 nao encontrado"
+DELETE http://localhost:8080/produtos/9

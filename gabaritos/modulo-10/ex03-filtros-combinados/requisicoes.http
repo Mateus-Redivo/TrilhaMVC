@@ -1,0 +1,38 @@
+### Combinação 1, nenhum filtro: os 8 filmes em ordem de título (200)
+GET http://localhost:8080/filmes
+
+### Combinação 2, só gênero: Ainda Estou Aqui, Central do Brasil, Cidade de Deus (200)
+GET http://localhost:8080/filmes?genero=drama
+
+### Combinação 3, só diretor (parte do nome): A Origem e Interestelar (200)
+GET http://localhost:8080/filmes?diretor=nolan
+
+### Combinação 4, só ano mínimo: Ainda Estou Aqui (2024) e Parasita (2019) (200)
+GET http://localhost:8080/filmes?anoMinimo=2015
+
+### Combinação 5, gênero e diretor: Ainda Estou Aqui e Central do Brasil (200)
+GET http://localhost:8080/filmes?genero=drama&diretor=salles
+
+### Combinação 6, gênero e ano: só Interestelar (200)
+GET http://localhost:8080/filmes?genero=aventura&anoMinimo=2000
+
+### Combinação 7, diretor e ano: só Ainda Estou Aqui (200)
+GET http://localhost:8080/filmes?diretor=salles&anoMinimo=2000
+
+### Combinação 8, os três: A Origem é de 2010, então nada passa. 200 com []
+GET http://localhost:8080/filmes?genero=suspense&diretor=nolan&anoMinimo=2011
+
+### Os três, agora com resultado: A Origem (200)
+GET http://localhost:8080/filmes?genero=suspense&diretor=NOLAN&anoMinimo=2010
+
+### Texto vazio conta como "não veio": igual a ?anoMinimo=2015 (200)
+GET http://localhost:8080/filmes?genero=&diretor=&anoMinimo=2015
+
+### Ano mínimo que não é número: 400
+GET http://localhost:8080/filmes?anoMinimo=abc
+
+### A rota do exercício 02 continua: lançados entre 1990 e 1999 (200)
+GET http://localhost:8080/filmes/lancados-entre?inicio=1990&fim=1999
+
+### O CRUD continua: busca o filme 3 (200)
+GET http://localhost:8080/filmes/3

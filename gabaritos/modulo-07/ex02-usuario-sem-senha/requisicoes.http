@@ -1,0 +1,58 @@
+### Lista os 2 usuários do data.sql: sem senha, com data formatada
+GET http://localhost:8080/usuarios
+
+### Busca um usuário: sem senha
+GET http://localhost:8080/usuarios/1
+
+### Usuário que não existe: 404
+GET http://localhost:8080/usuarios/99
+
+### Cadastra tentando escolher ativo e dataCriacao: 201, "ativo": true, data de agora, sem senha
+POST http://localhost:8080/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Carla Dias",
+  "email": "carla@escola.com",
+  "senha": "segredo123",
+  "ativo": false,
+  "dataCriacao": "01/01/2020 10:00"
+}
+
+### Sem nome: 400
+POST http://localhost:8080/usuarios
+Content-Type: application/json
+
+{
+  "email": "sem.nome@escola.com",
+  "senha": "segredo123"
+}
+
+### E-mail sem @: 400
+POST http://localhost:8080/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Diego Rocha",
+  "email": "diego.escola.com",
+  "senha": "segredo123"
+}
+
+### Senha curta: 400
+POST http://localhost:8080/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Diego Rocha",
+  "email": "diego@escola.com",
+  "senha": "123"
+}
+
+### Sem senha: 400
+POST http://localhost:8080/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Diego Rocha",
+  "email": "diego@escola.com"
+}

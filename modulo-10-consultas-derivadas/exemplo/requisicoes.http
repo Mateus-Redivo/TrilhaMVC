@@ -1,0 +1,65 @@
+### Sem filtro: os 8 produtos em ordem de nome, de Cabo HDMI a Webcam (200)
+GET http://localhost:8080/produtos
+
+### Nome contendo "tec", sem diferenciar maiúsculas: Teclado e Teclado Gamer (200)
+GET http://localhost:8080/produtos?nome=tec
+
+### Nome contendo "MOUSE": Mouse e Mousepad (200)
+GET http://localhost:8080/produtos?nome=MOUSE
+
+### Nome que ninguém tem: lista vazia, 200 com [] (não é 404)
+GET http://localhost:8080/produtos?nome=geladeira
+
+### Parâmetro vazio conta como "sem filtro": os 8 produtos em ordem de nome (200)
+GET http://localhost:8080/produtos?nome=
+
+### Faixa de preço de 50 a 200: Teclado (150), Mouse (80) e Webcam (190) (200)
+GET http://localhost:8080/produtos/faixa-de-preco?minimo=50&maximo=200
+
+### As pontas entram: de 80 a 150 traz Mouse e Teclado (200)
+GET http://localhost:8080/produtos/faixa-de-preco?minimo=80&maximo=150
+
+### Faltou o maximo (obrigatório): deve responder 400
+GET http://localhost:8080/produtos/faixa-de-preco?minimo=50
+
+### Mínimo maior que o máximo: deve responder 400 com a mensagem do Controller
+GET http://localhost:8080/produtos/faixa-de-preco?minimo=300&maximo=100
+
+### Mínimo que não é número: deve responder 400
+GET http://localhost:8080/produtos/faixa-de-preco?minimo=abc&maximo=100
+
+### Baratos sem parâmetro: usa o padrão 100. Cabo HDMI, Mousepad e Mouse, do mais barato ao mais caro (200)
+GET http://localhost:8080/produtos/baratos
+
+### Baratos até 200: Cabo HDMI, Mousepad, Mouse, Teclado e Webcam (200)
+GET http://localhost:8080/produtos/baratos?maximo=200
+
+### O resto do CRUD continua igual: busca o produto 1 (200)
+GET http://localhost:8080/produtos/1
+
+### Cadastra um produto novo (201, id 9)
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Teclado Sem Fio",
+  "preco": 199.0,
+  "custo": 120.0
+}
+
+### O produto novo já aparece no filtro por nome: Teclado, Teclado Gamer e Teclado Sem Fio (200)
+GET http://localhost:8080/produtos?nome=teclado
+
+### PATCH no preço do produto 9 (200)
+PATCH http://localhost:8080/produtos/9
+Content-Type: application/json
+
+{
+  "preco": 99.0
+}
+
+### Agora o produto 9 também está entre os baratos: 4 produtos (200)
+GET http://localhost:8080/produtos/baratos
+
+### Remove o produto 9 (204)
+DELETE http://localhost:8080/produtos/9

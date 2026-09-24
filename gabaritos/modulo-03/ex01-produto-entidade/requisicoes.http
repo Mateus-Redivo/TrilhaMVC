@@ -1,0 +1,42 @@
+# Depois de rodar tudo, confira no console do H2 (jdbc:h2:mem:loja, usuário sa, senha em branco):
+#   SELECT * FROM PRODUTO;                                        -> vazio
+#   INSERT INTO PRODUTO (NOME, PRECO) VALUES ('Cadeira', 500.0);  -> funciona, ESTOQUE fica NULL
+
+### Lista vazia: 200 []
+GET http://localhost:8080/produtos
+
+### Com estoque: 200 {"estoque":10,"id":1,"nome":"Teclado","preco":150.0,"precoPix":135.0}
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{ "nome": "Teclado", "preco": 150.0, "estoque": 10 }
+
+### Sem estoque (é opcional): 200 {"estoque":null,"id":2,"nome":"Mouse","preco":80.0,"precoPix":72.0}
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{ "nome": "Mouse", "preco": 80.0 }
+
+### Sem preço: 400
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{ "nome": "Mouse" }
+
+### Preço negativo: 400
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{ "nome": "Monitor", "preco": -10 }
+
+### Sem nome: 400
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{ "preco": 50.0 }
+
+### Busca por id: 200
+GET http://localhost:8080/produtos/1
+
+### Id inexistente: 404
+GET http://localhost:8080/produtos/99

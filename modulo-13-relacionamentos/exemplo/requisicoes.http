@@ -1,0 +1,165 @@
+### Lista as categorias: 4, e nenhuma traz a lista de produtos (@JsonIgnore)
+GET http://localhost:8080/categorias
+
+### Busca uma categoria
+GET http://localhost:8080/categorias/1
+
+### Categoria que não existe: deve responder 404
+GET http://localhost:8080/categorias/99
+
+### Rota aninhada: os produtos da categoria 1 (Teclado, Mouse, Teclado Gamer, Mousepad)
+GET http://localhost:8080/categorias/1/produtos
+
+### Rota aninhada de uma categoria sem produtos: 200 com lista vazia (não é erro)
+GET http://localhost:8080/categorias/4/produtos
+
+### Rota aninhada de uma categoria que não existe: deve responder 404 (e não [])
+GET http://localhost:8080/categorias/99/produtos
+
+### Cadastra uma categoria: deve responder 201 com Location /categorias/5
+POST http://localhost:8080/categorias
+Content-Type: application/json
+
+{
+  "nome": "Livros"
+}
+
+### Categoria sem nome: deve responder 400 com o campo nome
+POST http://localhost:8080/categorias
+Content-Type: application/json
+
+{
+  "nome": ""
+}
+
+### Busca um produto: agora ele traz a categoria junto (e a categoria não traz os produtos)
+GET http://localhost:8080/produtos/1
+
+### Lista todos os produtos, em ordem de nome
+GET http://localhost:8080/produtos
+
+### Filtros do módulo 10 continuam funcionando
+GET http://localhost:8080/produtos?nome=tec
+
+### Faixa de preço
+GET http://localhost:8080/produtos/faixa-de-preco?minimo=50&maximo=200
+
+### Baratos (sem parâmetro: até 100)
+GET http://localhost:8080/produtos/baratos
+
+### Cadastra um produto na categoria 5 (criada acima): deve responder 201, id 9
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Livro de Java",
+  "preco": 120.0,
+  "custo": 70.0,
+  "categoria": { "id": 5 }
+}
+
+### Agora a categoria 5 tem um produto
+GET http://localhost:8080/categorias/5/produtos
+
+### Produto sem categoria: deve responder 400 com o campo categoria
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Caderno",
+  "preco": 25.0
+}
+
+### Categoria sem id no corpo: deve responder 400 "informe o id da categoria"
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Caderno",
+  "preco": 25.0,
+  "categoria": {}
+}
+
+### Categoria que não existe: deve responder 404 "categoria com id 99 nao existe"
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "Caderno",
+  "preco": 25.0,
+  "categoria": { "id": 99 }
+}
+
+### Nome repetido: deve responder 409 (módulo 12)
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "nome": "teclado",
+  "preco": 99.0,
+  "categoria": { "id": 1 }
+}
+
+### PUT troca o produto 9 de categoria (da 5 para a 1): deve responder 200
+PUT http://localhost:8080/produtos/9
+Content-Type: application/json
+
+{
+  "nome": "Livro de Java",
+  "preco": 120.0,
+  "custo": 70.0,
+  "categoria": { "id": 1 }
+}
+
+### PUT com categoria que não existe: deve responder 404
+PUT http://localhost:8080/produtos/9
+Content-Type: application/json
+
+{
+  "nome": "Livro de Java",
+  "preco": 120.0,
+  "categoria": { "id": 99 }
+}
+
+### PATCH altera só o preço (a categoria continua a mesma)
+PATCH http://localhost:8080/produtos/9
+Content-Type: application/json
+
+{
+  "preco": 110.0
+}
+
+### PATCH com preço negativo: deve responder 400
+PATCH http://localhost:8080/produtos/9
+Content-Type: application/json
+
+{
+  "preco": -1
+}
+
+### Apagar o pai com filhos: a categoria 1 tem produtos, deve responder 409
+DELETE http://localhost:8080/categorias/1
+
+### A categoria 5 ficou vazia depois do PUT: pode ser apagada (204)
+DELETE http://localhost:8080/categorias/5
+
+### A categoria 4 nunca teve produtos: 204
+DELETE http://localhost:8080/categorias/4
+
+### Apagar de novo: deve responder 404
+DELETE http://localhost:8080/categorias/4
+
+### Remove o produto 9: deve responder 204
+DELETE http://localhost:8080/produtos/9
+
+### Produto que não existe: deve responder 404
+GET http://localhost:8080/produtos/99
+
+### Id que não é número: deve responder 400
+GET http://localhost:8080/produtos/abc
+
+### Rota que não existe: deve responder 404 "rota nao encontrada"
+GET http://localhost:8080/fornecedores
+
+### Verbo que a rota não aceita: deve responder 405
+DELETE http://localhost:8080/categorias

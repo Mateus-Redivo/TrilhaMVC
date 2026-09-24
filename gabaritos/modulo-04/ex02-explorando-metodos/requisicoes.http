@@ -1,0 +1,37 @@
+# Rode de cima para baixo com a API recém-iniciada: o data.sql já cadastrou os ids 1, 2 e 3.
+
+### findAll: 200 com os 3 contatos do data.sql
+GET http://localhost:8080/contatos
+
+### count: 200 com o número 3
+GET http://localhost:8080/contatos/quantidade
+
+### findById: 200 {"email":"ana@email.com","id":1,"nome":"Ana Souza","telefone":"(11) 90000-0001"}
+GET http://localhost:8080/contatos/1
+
+### findById de um id que não existe: 404
+GET http://localhost:8080/contatos/99
+
+### save: 200 {"email":null,"id":4,"nome":"Davi Rocha","telefone":"(11) 90000-0004"}
+POST http://localhost:8080/contatos
+Content-Type: application/json
+
+{ "nome": "Davi Rocha", "telefone": "(11) 90000-0004" }
+
+### save sem nome: 400 "Erro: o nome e obrigatorio"
+POST http://localhost:8080/contatos
+Content-Type: application/json
+
+{ "telefone": "(11) 90000-0005" }
+
+### existsById + deleteById: 200 "Contato 2 removido"
+DELETE http://localhost:8080/contatos/2
+
+### O mesmo DELETE de novo: 404 (o contato 2 não existe mais)
+DELETE http://localhost:8080/contatos/2
+
+### DELETE de um id que nunca existiu: 404
+DELETE http://localhost:8080/contatos/99
+
+### count de novo: 200 com o número 3 (eram 3, entrou 1, saiu 1)
+GET http://localhost:8080/contatos/quantidade
