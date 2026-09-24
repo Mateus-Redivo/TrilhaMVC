@@ -38,3 +38,7 @@ Para cada item, faça a alteração, tente subir a API, anote **a primeira linha
 - [ ] As três linhas da Parte 1 identificadas
 - [ ] Tabela da Parte 2 preenchida nas quatro linhas
 - [ ] Resposta da Parte 3 em até três frases
+
+## Dica
+
+Leia o erro de baixo para cima: a última linha `Caused by:` costuma ser a causa real. E provoque um erro por vez, desfazendo antes de provocar o próximo, para saber qual mudança gerou qual mensagem.

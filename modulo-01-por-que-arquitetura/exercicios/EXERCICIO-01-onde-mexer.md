@@ -30,3 +30,7 @@ Para cada pedido abaixo, preencha **em quais métodos** (tudo junto) e **em quai
 
 - [ ] Tabela preenchida nas cinco linhas, nas duas colunas
 - [ ] (a) e (b) respondidas com suas palavras, citando nomes de métodos ou classes
+
+## Dica
+
+Para cada mudança, abra as duas versões lado a lado e conte os métodos (ou classes) que você teria que editar. Não precisa editar de verdade: o exercício é sobre onde a mudança cai.

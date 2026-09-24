@@ -35,3 +35,7 @@ O trecho 4 calcula o preço do Pix e também decide o que aparece na resposta.
 
 - [ ] As 8 linhas da tabela preenchidas
 - [ ] Parte 2 respondida em até cinco frases
+
+## Dica
+
+Para cada trecho, pergunte: ele é sobre **o que** um produto é e onde ele fica guardado (Model), sobre **como** o produto aparece na resposta (View) ou sobre **atender** a requisição (Controller)?

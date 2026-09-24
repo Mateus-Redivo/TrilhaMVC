@@ -135,6 +135,10 @@ Depois de cadastrar uma segunda música de 130 segundos, `GET /musicas/duracao-t
 - [ ] Os dois comentários de justificativa estão escritos
 - [ ] `requisicoes.http` entregue cobrindo as quatro rotas e os dois casos de erro
 
+## Dica
+
+Separe uma classe por vez, na ordem do exemplo do módulo: primeiro a `Musica` (o que é uma música), depois o `MusicaRepository` (onde as músicas ficam), por último o Controller. Rode o roteiro de teste a cada passo, e não só no fim.
+
 ## Desafio extra (opcional)
 
 Adicione `DELETE /musicas/{id}`, respondendo `404` quando o id não existir. Quantas classes você precisou abrir?

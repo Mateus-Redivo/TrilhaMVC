@@ -102,6 +102,8 @@ com.trilhamvc.<projeto>.exception
 
 ## 6. Fluxo de estudo recomendado
 
+O diagrama resume o ciclo de estudo de cada módulo, do README ao checklist.
+
 ```mermaid
 flowchart LR
     A["Ler o README do módulo"] --> B["Rodar o exemplo"]

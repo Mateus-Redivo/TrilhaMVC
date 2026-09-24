@@ -40,3 +40,7 @@ Use a tabela de códigos de status do [GLOSSARIO](../../GLOSSARIO.md).
 
 - [ ] As 7 respostas classificadas em (a)
 - [ ] (b) a (e) respondidas com suas palavras, sem copiar o glossário
+
+## Dica
+
+Comece pelo primeiro dígito do status: `2` deu certo, `4` o cliente precisa mudar algo no pedido, `5` o problema foi do servidor. Só depois leia o corpo, procurando o que ele acrescenta ao que o status já disse.

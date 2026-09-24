@@ -14,6 +14,8 @@ Esta é a primeira de uma série de trilhas de arquitetura. Aqui o foco é um s�
 
 ## A trilha de aprendizagem
 
+O fluxograma mostra a ordem dos módulos, da introdução ao projeto integrador. Cada seta quer dizer "este módulo assume que você concluiu o anterior".
+
 ```mermaid
 flowchart TD
     I["Introdução - A trilha em linguagem simples"] --> M0["00 - Preparação do ambiente"]

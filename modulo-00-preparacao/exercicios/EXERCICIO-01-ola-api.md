@@ -49,6 +49,10 @@ Ana Souza | Tecnico em Desenvolvimento de Sistemas
 - [ ] `requisicoes.http` entregue com as três requisições
 - [ ] O `CartaoController` está no pacote `controller`
 
+## Dica
+
+Siga o caminho do exemplo do módulo, trocando só o que o enunciado pede. Se a API não responder, olhe o terminal antes de mexer no código: a linha `Tomcat started on port 8080` diz que ela está no ar, e uma mensagem de erro logo acima dela costuma dizer o que falta.
+
 ## Desafio extra (opcional)
 
 Mude a porta da API para `8081` adicionando uma linha no `application.properties`. Descubra qual linha pesquisando na documentação do Spring Boot, e atualize o `requisicoes.http`.
