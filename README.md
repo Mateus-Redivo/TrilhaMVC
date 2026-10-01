@@ -103,3 +103,10 @@ Programação orientada a objetos em Java: classes, encapsulamento, construtores
 ## Público-alvo
 
 Estudantes de tecnologia que já programam orientado a objetos em Java e querem entender como uma API de verdade é organizada, além de quem usa Spring Boot "no automático" e quer saber o porquê de cada peça.
+
+## Licença
+
+- **Conteúdo** (textos, exercícios e materiais didáticos): [CC BY-NC-SA 4.0](LICENSE-CONTEUDO.md). Uso e adaptação livres com crédito, sem fins comerciais, e compartilhando sob a mesma licença.
+- **Código** (exemplos e scripts): [MIT](LICENSE).
+
+Autor: [Mateus Redivo](https://github.com/Mateus-Redivo).
