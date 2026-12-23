@@ -1,0 +1,23 @@
+### POST /horarios
+POST http://localhost:8080/horarios
+Content-Type: application/json
+
+{
+  "cliente": "Ana",
+  "dia": "segunda"
+}
+
+### POST /horarios
+POST http://localhost:8080/horarios
+Content-Type: application/json
+
+{
+  "cliente": "Bia",
+  "dia": "segunda"
+}
+
+### GET /horarios
+GET http://localhost:8080/horarios
+
+### GET /resumo
+GET http://localhost:8080/resumo

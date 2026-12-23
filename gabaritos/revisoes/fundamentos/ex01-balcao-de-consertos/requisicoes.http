@@ -1,0 +1,36 @@
+### POST /consertos
+POST http://localhost:8080/consertos
+Content-Type: application/json
+
+{
+  "cliente": "Ana",
+  "problema": "pneu furado",
+  "valor": 25.0
+}
+
+### GET /consertos/1
+GET http://localhost:8080/consertos/1
+
+### GET /consertos/99
+GET http://localhost:8080/consertos/99
+
+### POST /consertos
+POST http://localhost:8080/consertos
+Content-Type: application/json
+
+{
+  "cliente": " ",
+  "valor": 10
+}
+
+### POST /consertos
+POST http://localhost:8080/consertos
+Content-Type: application/json
+
+{
+  "cliente": "Bia",
+  "valor": 0
+}
+
+### GET /consertos
+GET http://localhost:8080/consertos

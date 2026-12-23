@@ -177,6 +177,8 @@ Experimente: o cliente mudou de ideia e agora aceita vender **até 5% abaixo do 
 | O PATCH com só o preço passa por baixo do custo | A condição do PATCH só confere quando o preço **e** o custo vêm no corpo. Cópias de uma regra divergem justamente nesses detalhes |
 | "Então tudo vira Service, inclusive a validação" | Regras de formato da entrada (campo obrigatório, tamanho, número positivo) continuam na Bean Validation do módulo 11. O Service fica com as regras do negócio |
 
+Este módulo fecha o bloco Robustez e relações (11 a 14). Antes de seguir, vale fazer a [revisão do bloco](../revisoes/README.md), que mistura o que ele ensinou.
+
 ---
 
 Anterior: [Módulo 13](../modulo-13-relacionamentos/) | Próximo: [Módulo 15 — Estudo de caso](../modulo-15-estudo-de-caso/)

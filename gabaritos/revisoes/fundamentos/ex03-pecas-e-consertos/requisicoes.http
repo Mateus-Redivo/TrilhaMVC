@@ -1,0 +1,41 @@
+### POST /pecas
+POST http://localhost:8080/pecas
+Content-Type: application/json
+
+{
+  "nome": "Camara de ar",
+  "estoque": 5
+}
+
+### POST /trocas
+POST http://localhost:8080/trocas
+Content-Type: application/json
+
+{
+  "pecaId": 1,
+  "quantidade": 2
+}
+
+### POST /trocas
+POST http://localhost:8080/trocas
+Content-Type: application/json
+
+{
+  "pecaId": 1,
+  "quantidade": 9
+}
+
+### POST /trocas
+POST http://localhost:8080/trocas
+Content-Type: application/json
+
+{
+  "pecaId": 7,
+  "quantidade": 1
+}
+
+### GET /pecas/1
+GET http://localhost:8080/pecas/1
+
+### GET /trocas
+GET http://localhost:8080/trocas

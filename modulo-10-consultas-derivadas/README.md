@@ -188,6 +188,8 @@ Experimente: no `ProdutoRepository`, troque `findByNomeContainingIgnoreCase` por
 | O filtro responde `404` quando não encontra nada | Alguém colocou um `if (lista.isEmpty())`. Filtro sem resultado é `200 []` |
 | `findByPrecoBetween` declarado com um parâmetro só impede a API de subir | Cada palavra-chave consome um número certo de parâmetros: `Between` consome dois, `LessThan` consome um |
 
+Este módulo fecha o bloco CRUD e consultas (08 a 10). Antes de seguir, vale fazer a [revisão do bloco](../revisoes/README.md), que mistura o que ele ensinou.
+
 ---
 
 Anterior: [Módulo 09](../modulo-09-update-e-delete/) | Próximo: [Módulo 11 — Validação de entrada](../modulo-11-validacao-de-entrada/)

@@ -1,0 +1,26 @@
+### POST /bicicletas
+POST http://localhost:8080/bicicletas
+Content-Type: application/json
+
+{
+  "modelo": "Urbana",
+  "naOficina": true
+}
+
+### POST /bicicletas/1/saida
+POST http://localhost:8080/bicicletas/1/saida
+
+### POST /bicicletas/1/entrada
+POST http://localhost:8080/bicicletas/1/entrada
+
+### POST /bicicletas/1/entrada
+POST http://localhost:8080/bicicletas/1/entrada
+
+### POST /bicicletas/1/saida
+POST http://localhost:8080/bicicletas/1/saida
+
+### POST /bicicletas/8/entrada
+POST http://localhost:8080/bicicletas/8/entrada
+
+### GET /bicicletas/1
+GET http://localhost:8080/bicicletas/1

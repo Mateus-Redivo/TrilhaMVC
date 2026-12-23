@@ -218,6 +218,8 @@ Experimente: no construtor do `RelatorioController`, troque `this.repository = r
 | `Cannot invoke "...ProdutoRepository.listarTodos()" because "this.repository" is null` e resposta `500` | O atributo perdeu o `final` e a classe ganhou um construtor vazio. O Spring usou o vazio e ninguém entregou o Repository |
 | `import com.trilhamvc.loja.controller...` dentro de `model` ou `repository` | Compila, mas é uma seta ao contrário. O Repository e o Model não podem saber que o HTTP existe |
 
+Este módulo fecha o bloco Fundamentos (00 a 02). Antes de seguir, vale fazer a [revisão do bloco](../revisoes/README.md), que mistura o que ele ensinou.
+
 ---
 
 Anterior: [Módulo 01](../modulo-01-por-que-arquitetura/) | Próximo: [Módulo 03 — Model: a entidade](../modulo-03-model-entidade/)

@@ -1,0 +1,35 @@
+### POST /mecanicos
+POST http://localhost:8080/mecanicos
+Content-Type: application/json
+
+{
+  "nome": "Rui",
+  "matricula": "MEC001",
+  "valorHora": 60.0
+}
+
+### POST /mecanicos
+POST http://localhost:8080/mecanicos
+Content-Type: application/json
+
+{
+  "nome": "",
+  "matricula": "1",
+  "valorHora": -1
+}
+
+### POST /mecanicos
+POST http://localhost:8080/mecanicos
+Content-Type: application/json
+
+{
+  "nome": "Lia",
+  "matricula": "MEC001",
+  "valorHora": 70.0
+}
+
+### GET /mecanicos/9
+GET http://localhost:8080/mecanicos/9
+
+### GET /mecanicos/1
+GET http://localhost:8080/mecanicos/1

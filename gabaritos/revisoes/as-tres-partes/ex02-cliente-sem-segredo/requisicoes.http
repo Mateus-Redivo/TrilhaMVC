@@ -1,0 +1,18 @@
+### POST /clientes
+POST http://localhost:8080/clientes
+Content-Type: application/json
+
+{
+  "nome": "Ana Lima",
+  "documento": "123456789",
+  "cadastro": "01/01/2000"
+}
+
+### GET /clientes/1
+GET http://localhost:8080/clientes/1
+
+### GET /clientes/1/documento-final
+GET http://localhost:8080/clientes/1/documento-final
+
+### GET /clientes/9
+GET http://localhost:8080/clientes/9

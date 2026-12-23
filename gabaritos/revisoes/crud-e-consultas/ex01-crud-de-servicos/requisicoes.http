@@ -1,0 +1,49 @@
+### POST /servicos
+POST http://localhost:8080/servicos
+Content-Type: application/json
+
+{
+  "nome": "Revisao",
+  "preco": 80.0,
+  "minutos": 60
+}
+
+### PATCH /servicos/1
+PATCH http://localhost:8080/servicos/1
+Content-Type: application/json
+
+{
+  "preco": 90.0
+}
+
+### PUT /servicos/1
+PUT http://localhost:8080/servicos/1
+Content-Type: application/json
+
+{
+  "nome": "Revisao completa",
+  "preco": 150.0
+}
+
+### DELETE /servicos/1
+DELETE http://localhost:8080/servicos/1
+
+### DELETE /servicos/1
+DELETE http://localhost:8080/servicos/1
+
+### PUT /servicos/1
+PUT http://localhost:8080/servicos/1
+Content-Type: application/json
+
+{
+  "nome": "x"
+}
+
+### PATCH /servicos/1
+PATCH http://localhost:8080/servicos/1
+Content-Type: application/json
+
+{}
+
+### GET /servicos
+GET http://localhost:8080/servicos

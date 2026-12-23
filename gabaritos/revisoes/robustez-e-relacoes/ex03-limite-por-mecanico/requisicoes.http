@@ -1,0 +1,118 @@
+### POST /mecanicos
+POST http://localhost:8080/mecanicos
+Content-Type: application/json
+
+{
+  "nome": "Rui"
+}
+
+### POST /mecanicos
+POST http://localhost:8080/mecanicos
+Content-Type: application/json
+
+{
+  "nome": "Lia"
+}
+
+### POST /ordens
+POST http://localhost:8080/ordens
+Content-Type: application/json
+
+{
+  "descricao": "freio",
+  "mecanico": {
+    "id": 1
+  }
+}
+
+### POST /ordens
+POST http://localhost:8080/ordens
+Content-Type: application/json
+
+{
+  "descricao": "pneu",
+  "mecanico": {
+    "id": 1
+  }
+}
+
+### POST /ordens
+POST http://localhost:8080/ordens
+Content-Type: application/json
+
+{
+  "descricao": "banco",
+  "mecanico": {
+    "id": 1
+  }
+}
+
+### POST /ordens
+POST http://localhost:8080/ordens
+Content-Type: application/json
+
+{
+  "descricao": "banco",
+  "mecanico": {
+    "id": 2
+  }
+}
+
+### PATCH /ordens/3/mecanico
+PATCH http://localhost:8080/ordens/3/mecanico
+Content-Type: application/json
+
+{
+  "id": 1
+}
+
+### PATCH /ordens/1/conclusao
+PATCH http://localhost:8080/ordens/1/conclusao
+
+### PATCH /ordens/3/mecanico
+PATCH http://localhost:8080/ordens/3/mecanico
+Content-Type: application/json
+
+{
+  "id": 1
+}
+
+### PATCH /ordens/1/conclusao
+PATCH http://localhost:8080/ordens/1/conclusao
+
+### PATCH /ordens/9/conclusao
+PATCH http://localhost:8080/ordens/9/conclusao
+
+### POST /ordens
+POST http://localhost:8080/ordens
+Content-Type: application/json
+
+{
+  "descricao": "x",
+  "mecanico": {
+    "id": 9
+  }
+}
+
+### POST /ordens
+POST http://localhost:8080/ordens
+Content-Type: application/json
+
+{
+  "descricao": ""
+}
+
+### POST /ordens
+POST http://localhost:8080/ordens
+Content-Type: application/json
+
+{
+  "descricao": "x",
+  "mecanico": {}
+}
+
+### PATCH /ordens/3/mecanico
+PATCH http://localhost:8080/ordens/3/mecanico
+Content-Type: application/json
+
+{}

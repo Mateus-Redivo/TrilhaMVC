@@ -172,6 +172,8 @@ Experimente: duas mudanças no `Produto`, uma de cada vez. (1) Troque o `@JsonPr
 | A data sai como `"22/35/2026 18:35"` | O padrão usa `mm` (minutos) onde deveria ser `MM` (mês) |
 | `"dataCadastro": null` nos produtos do `data.sql` | O INSERT não informou `data_cadastro`. O `data.sql` não passa pelo `LocalDateTime.now()` do Java |
 
+Este módulo fecha o bloco As três partes (03 a 07). Antes de seguir, vale fazer a [revisão do bloco](../revisoes/README.md), que mistura o que ele ensinou.
+
 ---
 
 Anterior: [Módulo 06](../modulo-06-controller-request-response/) | Próximo: [Módulo 08 — Create e Read](../modulo-08-create-e-read/)

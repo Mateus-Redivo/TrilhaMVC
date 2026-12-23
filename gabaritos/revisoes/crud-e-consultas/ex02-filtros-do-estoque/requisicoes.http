@@ -1,0 +1,17 @@
+### GET /pecas?nome=pneu
+GET http://localhost:8080/pecas?nome=pneu
+
+### GET /pecas/em-falta
+GET http://localhost:8080/pecas/em-falta
+
+### GET /pecas/em-falta?limite=3
+GET http://localhost:8080/pecas/em-falta?limite=3
+
+### GET /pecas?nome=selim
+GET http://localhost:8080/pecas?nome=selim
+
+### GET /pecas/marca?marca=vento
+GET http://localhost:8080/pecas/marca?marca=vento
+
+### GET /pecas/marca
+GET http://localhost:8080/pecas/marca

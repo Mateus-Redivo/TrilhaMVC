@@ -1,0 +1,48 @@
+### POST /ordens
+POST http://localhost:8080/ordens
+Content-Type: application/json
+
+{
+  "cliente": "Ana",
+  "valor": 80.0,
+  "situacao": "concluida"
+}
+
+### POST /ordens
+POST http://localhost:8080/ordens
+Content-Type: application/json
+
+{
+  "cliente": "Bruno",
+  "valor": 50.0
+}
+
+### PATCH /ordens/1/conclusao
+PATCH http://localhost:8080/ordens/1/conclusao
+
+### PATCH /ordens/1/conclusao
+PATCH http://localhost:8080/ordens/1/conclusao
+
+### DELETE /ordens/1
+DELETE http://localhost:8080/ordens/1
+
+### GET /ordens?situacao=aberta
+GET http://localhost:8080/ordens?situacao=aberta
+
+### GET /ordens?cliente=an
+GET http://localhost:8080/ordens?cliente=an
+
+### GET /ordens?situacao=concluida&cliente=an
+GET http://localhost:8080/ordens?situacao=concluida&cliente=an
+
+### GET /ordens
+GET http://localhost:8080/ordens
+
+### DELETE /ordens/2
+DELETE http://localhost:8080/ordens/2
+
+### DELETE /ordens/9
+DELETE http://localhost:8080/ordens/9
+
+### PATCH /ordens/9/conclusao
+PATCH http://localhost:8080/ordens/9/conclusao

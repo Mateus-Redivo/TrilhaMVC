@@ -1,0 +1,18 @@
+### POST /pecas
+POST http://localhost:8080/pecas
+Content-Type: application/json
+
+{
+  "id": 50,
+  "nome": "Corrente",
+  "preco": 45.0
+}
+
+### GET /pecas/1
+GET http://localhost:8080/pecas/1
+
+### GET /pecas/50
+GET http://localhost:8080/pecas/50
+
+### GET /pecas
+GET http://localhost:8080/pecas

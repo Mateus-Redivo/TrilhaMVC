@@ -1,0 +1,69 @@
+### POST /donos
+POST http://localhost:8080/donos
+Content-Type: application/json
+
+{
+  "nome": "Ana"
+}
+
+### POST /donos
+POST http://localhost:8080/donos
+Content-Type: application/json
+
+{
+  "nome": "Bia"
+}
+
+### POST /bicicletas
+POST http://localhost:8080/bicicletas
+Content-Type: application/json
+
+{
+  "modelo": "Urbana",
+  "dono": {
+    "id": 1
+  }
+}
+
+### GET /donos/1/bicicletas
+GET http://localhost:8080/donos/1/bicicletas
+
+### GET /donos/2/bicicletas
+GET http://localhost:8080/donos/2/bicicletas
+
+### GET /donos/9/bicicletas
+GET http://localhost:8080/donos/9/bicicletas
+
+### DELETE /donos/1
+DELETE http://localhost:8080/donos/1
+
+### DELETE /donos/2
+DELETE http://localhost:8080/donos/2
+
+### POST /bicicletas
+POST http://localhost:8080/bicicletas
+Content-Type: application/json
+
+{
+  "modelo": "Trilha"
+}
+
+### POST /bicicletas
+POST http://localhost:8080/bicicletas
+Content-Type: application/json
+
+{
+  "modelo": "Trilha",
+  "dono": {
+    "id": 7
+  }
+}
+
+### POST /bicicletas
+POST http://localhost:8080/bicicletas
+Content-Type: application/json
+
+{
+  "modelo": "Trilha",
+  "dono": {}
+}

@@ -68,6 +68,10 @@ flowchart TD
 
 Validação (11) e erros (12) atravessam as três partes. O módulo 14 mostra o ponto em que só três partes já não bastam.
 
+## Revisões
+
+Cada bloco de módulos tem uma [revisão](revisoes/README.md) com três exercícios que misturam o que foi ensinado nele. Não são pré-requisito de nenhum módulo.
+
 ## Estrutura de cada módulo
 
 ```text
