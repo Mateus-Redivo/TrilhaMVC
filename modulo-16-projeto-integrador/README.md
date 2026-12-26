@@ -54,13 +54,19 @@ Não comece pelo código. Siga as fases:
 
 ```mermaid
 flowchart TD
-    A["1. Escolher o domínio e escrever<br>em 5 linhas o que a API faz"] --> B["2. Listar entidades e relacionamentos<br>(diagrama no papel ou Mermaid)"]
-    B --> C["3. Listar os endpoints<br>(verbo, rota, status de sucesso e de erro)"]
-    C --> D["4. Validar o plano com o professor"]
-    D --> E["5. Model e Repository,<br>entidade por entidade"]
-    E --> F["6. Controllers, testando cada rota<br>no requisicoes.http"]
-    F --> G["7. Validação e tratamento de erros"]
-    G --> H["8. Revisar o JSON e o Controller<br>(módulos 07 e 14)"]
+    subgraph L1 [" "]
+        direction LR
+        A["1. Escolher o domínio e escrever<br>em 5 linhas o que a API faz"] --> B["2. Listar entidades e relacionamentos<br>(diagrama no papel ou Mermaid)"] --> C["3. Listar os endpoints<br>(verbo, rota, status de sucesso e de erro)"]
+    end
+    subgraph L2 [" "]
+        direction LR
+        D["4. Validar o plano com o professor"] --> E["5. Model e Repository,<br>entidade por entidade"] --> F["6. Controllers, testando cada rota<br>no requisicoes.http"]
+    end
+    subgraph L3 [" "]
+        direction LR
+        G["7. Validação e tratamento de erros"] --> H["8. Revisar o JSON e o Controller<br>(módulos 07 e 14)"]
+    end
+    L1 --> L2 --> L3
 ```
 
 Dica de quem já corrigiu muitos projetos: a tabela de endpoints da fase 3 é o documento mais útil que você vai escrever. Com ela pronta, o Controller quase se escreve sozinho.

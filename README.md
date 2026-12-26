@@ -1,8 +1,18 @@
 # Arquitetura MVC com Spring Boot
 
-Bem-vindo! Este repositório é a trilha de **arquitetura MVC** aplicada a APIs REST com Java e Spring Boot. Ele foi organizado como uma **sequência de módulos**: cada módulo é uma aula autocontida, com teoria, exemplo comentado, exercícios e um checklist para você saber se está pronto para avançar.
+Bem-vindo! Este repositório é uma trilha de **arquitetura MVC** aplicada a APIs REST com Java e Spring Boot. Ele foi organizado como uma **sequência de módulos**: cada módulo é uma aula autocontida, com teoria, exemplos, exercícios e um checklist para você saber se está pronto para avançar.
 
-Esta é a primeira de uma série de trilhas de arquitetura. Aqui o foco é um só: entender **o papel de cada parte** do MVC e por que separar responsabilidades torna um sistema mais fácil de manter. A arquitetura em camadas (com Service, DTO e afins) é assunto da trilha seguinte.
+O foco é um só: entender **o papel de cada parte** do MVC e por que separar responsabilidades torna um sistema mais fácil de manter.
+
+## Público-alvo
+
+Estudantes de tecnologia que já programam orientado a objetos em Java e querem entender como uma API de verdade é organizada, além de quem usa Spring Boot "no automático" e quer saber o porquê de cada peça.
+
+## Requisitos
+
+- **JDK** e **Maven**, e um editor de código. O passo a passo está no [Guia do aluno](GUIA-DO-ALUNO.md) e no módulo 00.
+
+**Conhecimento prévio:** programação orientada a objetos em Java (classes, encapsulamento, construtores, coleções e exceções).
 
 ## Como estudar com este repositório
 
@@ -10,31 +20,42 @@ Esta é a primeira de uma série de trilhas de arquitetura. Aqui o foco é um s�
 2. Em cada módulo, **leia o README primeiro** (a teoria), depois **rode o projeto de `exemplo/`**, **faça as requisições** do arquivo `requisicoes.http` e só então **faça os exercícios** de `exercicios/`.
 3. Use o **checklist de auto-avaliação** no fim de cada módulo. Se algum item falhar, revise antes de seguir.
 4. Só consulte a pasta [gabaritos/](gabaritos/) **depois de tentar de verdade**. Errar tentando ensina mais do que ler a resposta.
-5. Nunca criou um projeto Spring Boot? Comece pelo [GUIA-DO-ALUNO.md](GUIA-DO-ALUNO.md).
+5. Nunca criou um projeto Spring Boot? Comece pelo [Guia do aluno](GUIA-DO-ALUNO.md).
 
 ## A trilha de aprendizagem
 
-O fluxograma mostra a ordem dos módulos, da introdução ao projeto integrador. Cada seta quer dizer "este módulo assume que você concluiu o anterior".
+O fluxograma mostra a trilha inteira, agrupada por fase. Cada seta quer dizer "o que vem depois assume que você concluiu o anterior".
 
 ```mermaid
 flowchart TD
-    I["Introdução - A trilha em linguagem simples"] --> M0["00 - Preparação do ambiente"]
-    M0 --> M1["01 - Por que arquitetura importa"]
-    M1 --> M2["02 - Separação de responsabilidades"]
-    M2 --> M3["03 - Model: a entidade"]
-    M3 --> M4["04 - Model: Repository e Spring Data"]
-    M4 --> M5["05 - Controller: rotas e verbos HTTP"]
-    M5 --> M6["06 - Controller: request e response"]
-    M6 --> M7["07 - A View numa API"]
-    M7 --> M8["08 - Create e Read"]
-    M8 --> M9["09 - Update e Delete"]
-    M9 --> M10["10 - Consultas derivadas e filtros"]
-    M10 --> M11["11 - Validação de entrada"]
-    M11 --> M12["12 - Tratamento de erros"]
-    M12 --> M13["13 - Relacionamentos entre entidades"]
-    M13 --> M14["14 - Limites do Controller"]
-    M14 --> M15["15 - Estudo de caso"]
-    M15 --> M16["16 - Projeto integrador"]
+    I["Introdução - A trilha em linguagem simples"] --> F
+
+    subgraph F ["Fundamentos"]
+        direction LR
+        M00["00 - Preparação do ambiente"] --> M01["01 - Por que arquitetura importa"] --> M02["02 - Separação de responsabilidades"]
+    end
+
+    subgraph P ["As três partes"]
+        direction LR
+        M03["03 - Model: a entidade"] --> M04["04 - Model: Repository"] --> M05["05 - Controller: rotas"] --> M06["06 - Controller: request e response"] --> M07["07 - A View numa API"]
+    end
+
+    subgraph Q ["CRUD e consultas"]
+        direction LR
+        M08["08 - Create e Read"] --> M09["09 - Update e Delete"] --> M10["10 - Consultas e filtros"]
+    end
+
+    subgraph R ["Robustez e relações"]
+        direction LR
+        M11["11 - Validação"] --> M12["12 - Erros"] --> M13["13 - Relacionamentos"] --> M14["14 - Limites do Controller"]
+    end
+
+    subgraph C ["Fechamento"]
+        direction LR
+        M15["15 - Estudo de caso"] --> M16["16 - Projeto integrador"]
+    end
+
+    F --> P --> Q --> R --> C
 ```
 
 | Módulo | Tema | O que você vai aprender |
@@ -70,7 +91,7 @@ Validação (11) e erros (12) atravessam as três partes. O módulo 14 mostra o 
 
 ## Revisões
 
-Cada bloco de módulos tem uma [revisão](revisoes/README.md) com três exercícios que misturam o que foi ensinado nele. Não são pré-requisito de nenhum módulo.
+Cada fase tem uma [revisão](revisoes/README.md) com três exercícios que misturam o que foi ensinado nela. Não são pré-requisito de nenhum módulo.
 
 ## Estrutura de cada módulo
 
@@ -99,14 +120,6 @@ Essa separação em pacotes é a própria arquitetura MVC escrita em pastas. Ela
 - [material-apoio/persistencia-jpa-hibernate.md](material-apoio/persistencia-jpa-hibernate.md): JPA, Hibernate, Spring Data e H2, como a tabela nasce, `@Table` e `@Column`, e o caminho até um banco de produção.
 - [material-apoio/rubrica-avaliacao.md](material-apoio/rubrica-avaliacao.md): como os exercícios são avaliados.
 - [gabaritos/](gabaritos/): resoluções comentadas dos exercícios (use com responsabilidade).
-
-## Pré-requisito da trilha
-
-Programação orientada a objetos em Java: classes, encapsulamento, construtores, coleções e exceções. Se algum desses termos ainda não é confortável, a [TrilhaPOO](https://github.com/Mateus-Redivo/TrilhaPOO) cobre todos eles.
-
-## Público-alvo
-
-Estudantes de tecnologia que já programam orientado a objetos em Java e querem entender como uma API de verdade é organizada, além de quem usa Spring Boot "no automático" e quer saber o porquê de cada peça.
 
 ## Licença
 

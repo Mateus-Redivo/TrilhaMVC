@@ -8,12 +8,19 @@ Quando o Controller chama `repository.save(produto)`, a chamada atravessa vária
 
 ```mermaid
 flowchart TD
-    A["Seu código<br>ProdutoController"] --> B["Spring Data JPA<br>a implementação do ProdutoRepository"]
-    B --> C["JPA<br>as regras: @Entity, @Id, EntityManager"]
-    C --> D["Hibernate<br>quem segue as regras e escreve o SQL"]
-    D --> E["JDBC<br>o jeito padrão do Java mandar SQL a um banco"]
-    E --> F["Driver do H2<br>o tradutor específico de cada banco"]
-    F --> G[("Banco H2")]
+    subgraph L1 [" "]
+        direction LR
+        A["Seu código<br>ProdutoController"] --> B["Spring Data JPA<br>a implementação do ProdutoRepository"] --> C["JPA<br>as regras: @Entity, @Id, EntityManager"]
+    end
+    subgraph L2 [" "]
+        direction LR
+        D["Hibernate<br>quem segue as regras e escreve o SQL"] --> E["JDBC<br>o jeito padrão do Java mandar SQL a um banco"] --> F["Driver do H2<br>o tradutor específico de cada banco"]
+    end
+    subgraph L3 [" "]
+        direction LR
+        G[("Banco H2")]
+    end
+    L1 --> L2 --> L3
 ```
 
 Cada peça só conhece a de baixo. Você escreve as duas de cima (a entidade e a interface do Repository); o resto vem pronto nas dependências.

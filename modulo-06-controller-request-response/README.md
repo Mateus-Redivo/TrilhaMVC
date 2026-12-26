@@ -81,7 +81,7 @@ No `POST`, o endereço do `Location` é montado com `URI.create("/produtos/" + s
 Qual status devolver? A pergunta tem sempre a mesma ordem, e o diagrama mostra o caminho que o Controller percorre até a resposta:
 
 ```mermaid
-flowchart TD
+flowchart LR
     A["Requisição chegou ao método"] --> B{"Os dados enviados<br>são válidos?"}
     B -->|"não"| C["400 Bad Request"]
     B -->|"sim"| D{"O recurso<br>existe?"}
