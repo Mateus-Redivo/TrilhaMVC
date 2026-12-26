@@ -1,4 +1,4 @@
-# Resumo de sintaxe — cola rápida de MVC com Spring Boot
+# Resumo de sintaxe — cola rápida de MVC com Java e Spring Boot
 
 Consulta rápida para ter aberta ao lado do código. A primeira parte é um mapa dos conceitos que aparecem em todo módulo (MVC, requisição, verbos, status). A segunda é a sintaxe, na ordem em que aparece nos módulos. Para as definições completas, veja o [GLOSSARIO](../GLOSSARIO.md). Para o que acontece por baixo do Spring e do banco, veja [pecas-do-spring-boot.md](pecas-do-spring-boot.md) e [persistencia-jpa-hibernate.md](persistencia-jpa-hibernate.md).
 

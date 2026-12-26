@@ -1,4 +1,4 @@
-# Arquitetura MVC com Spring Boot
+# Arquitetura MVC com Java e Spring Boot
 
 Bem-vindo! Este repositório é uma trilha de **arquitetura MVC** aplicada a APIs REST com Java e Spring Boot. Ele foi organizado como uma **sequência de módulos**: cada módulo é uma aula autocontida, com teoria, exemplos, exercícios e um checklist para você saber se está pronto para avançar.
 

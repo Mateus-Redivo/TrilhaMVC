@@ -1,6 +1,6 @@
-# Glossário de MVC e APIs
+# Glossário de MVC e APIs com Java
 
-Termos usados nos módulos, explicados em linguagem simples e com um exemplo mínimo. Use este arquivo como consulta rápida sempre que um nome aparecer e você não lembrar o que significa.
+Termos usados nos módulos, explicados em linguagem simples e com um exemplo mínimo. O código dos exemplos é em Java, com Spring Boot. Use este arquivo como consulta rápida sempre que um nome aparecer e você não lembrar o que significa.
 
 ## Índice
 
